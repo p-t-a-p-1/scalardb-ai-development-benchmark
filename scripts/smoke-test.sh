@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # スモークテスト: 基盤起動 -> スキーマ -> 初期データ -> PG互換IFへ接続 -> 空の雛形に対して受け入れテスト
-# 結果は results/smoke/ に保存する。最後に docker compose down する（KEEP_STACK=1 で残す）。
+# 結果は results/smoke/ に保存する（SMOKE_OUT_DIR で変更可。既定の場所は公開済みの記録を上書きする）。
+# 最後に docker compose down する（KEEP_STACK=1 で残す）。
 source "$(dirname "$0")/lib/common.sh"
-out="$BENCH_ROOT/results/smoke"
+out="${SMOKE_OUT_DIR:-$BENCH_ROOT/results/smoke}"
 mkdir -p "$out"
 exec > >(tee "$out/smoke-test.log") 2>&1
 

@@ -1,0 +1,31 @@
+# pg_dump / 2026-12-16 11:32:44
+pg_dump (PostgreSQL) 17.12 (Debian 17.12-1.pgdg13+1)
+=== schema-only: pg_dump --schema-only -f /dump/schema.sql
+pg_dump: error: query failed: ERROR:  Unsupported function: pg_catalog.pg_is_in_recovery()
+pg_dump: detail: Query was: SELECT pg_catalog.pg_is_in_recovery()
+exit=1
+=== data-only: pg_dump --data-only -f /dump/data.sql
+pg_dump: error: query failed: ERROR:  Unsupported function: pg_catalog.pg_is_in_recovery()
+pg_dump: detail: Query was: SELECT pg_catalog.pg_is_in_recovery()
+exit=1
+=== data-only-inserts: pg_dump --data-only --inserts -f /dump/data-inserts.sql
+pg_dump: error: query failed: ERROR:  Unsupported function: pg_catalog.pg_is_in_recovery()
+pg_dump: detail: Query was: SELECT pg_catalog.pg_is_in_recovery()
+exit=1
+=== custom: pg_dump -Fc -f /dump/all.dump
+pg_dump: error: query failed: ERROR:  Unsupported function: pg_catalog.pg_is_in_recovery()
+pg_dump: detail: Query was: SELECT pg_catalog.pg_is_in_recovery()
+exit=1
+=== inventory_db-schema: pg_dump --schema-only -n inventory_db -f /dump/inv-schema.sql
+pg_dump: error: query failed: ERROR:  Unsupported function: pg_catalog.pg_is_in_recovery()
+pg_dump: detail: Query was: SELECT pg_catalog.pg_is_in_recovery()
+exit=1
+total 0
+drwxr-xr-x@ 3 user  staff   96 Dec 16 11:32 .
+drwxr-xr-x@ 4 user  staff  128 Dec 16 11:32 ..
+-rw-r--r--  1 user  staff    0 Dec 16 11:32 all.dump
+=== pg_dump 16 (postgres:16-alpine) schema-only
+pg_dump (PostgreSQL) 16.16
+pg_dump: error: query failed: ERROR:  Unsupported function: pg_catalog.pg_is_in_recovery()
+pg_dump: detail: Query was: SELECT pg_catalog.pg_is_in_recovery()
+exit=

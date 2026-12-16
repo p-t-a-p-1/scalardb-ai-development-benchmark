@@ -1,0 +1,36 @@
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-12-15T16:33:34.933+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] bench.app.Application                    : Starting Application v0.0.1 using Java 21.0.8 with PID 17804 (<repo>/implementations/b-scalardb-sql/target/app.jar started by user in <repo>)
+2026-12-15T16:33:34.934+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] bench.app.Application                    : No active profile set, falling back to 1 default profile: "default"
+2026-12-15T16:33:35.239+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JDBC repositories in DEFAULT mode.
+2026-12-15T16:33:35.246+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 0 JDBC repository interfaces.
+2026-12-15T16:33:35.509+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18080 (http)
+2026-12-15T16:33:35.517+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T16:33:35.517+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-12-15T16:33:35.534+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-15T16:33:35.534+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 573 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-12-15T16:33:35.721+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-15T16:33:35.835+09:00  WARN 17804 --- [impl-b-scalardb-sql] [           main] c.zaxxer.hikari.util.DriverDataSource    : Registered driver with driverClassName=com.scalar.db.sql.jdbc.SqlJdbcDriver was not found, trying direct instantiation.
+2026-12-15T16:33:35.909+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] c.s.d.c.c.ConsistentHashingDistribution  : Refreshed the ring for [localhost]
+2026-12-15T16:33:35.919+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Driver does not support get/set network timeout for connections. (null)
+2026-12-15T16:33:35.919+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.scalar.db.sql.jdbc.sqlsessionfactorycache.ReferenceCountedConnection@4fc6e776
+2026-12-15T16:33:35.920+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-15T16:33:36.259+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18080 (http) with context path '/'
+2026-12-15T16:33:36.263+09:00  INFO 17804 --- [impl-b-scalardb-sql] [           main] bench.app.Application                    : Started Application in 1.516 seconds (process running for 1.849)
+2026-12-15T16:33:36.473+09:00  INFO 17804 --- [impl-b-scalardb-sql] [io-18080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T16:33:36.474+09:00  INFO 17804 --- [impl-b-scalardb-sql] [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-15T16:33:36.474+09:00  INFO 17804 --- [impl-b-scalardb-sql] [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-15T16:33:40.810+09:00  INFO 17804 --- [impl-b-scalardb-sql] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-15T16:33:42.847+09:00  INFO 17804 --- [impl-b-scalardb-sql] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-15T16:33:42.876+09:00  INFO 17804 --- [impl-b-scalardb-sql] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-15T16:33:42.878+09:00  INFO 17804 --- [impl-b-scalardb-sql] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

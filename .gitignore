@@ -7,6 +7,9 @@ config/.generated/
 **/target/
 *.class
 *.log
+# 実測の記録（results/ の下のログ）は公開する。記事と docs が根拠として参照している
+!results/**/*.log
+__pycache__/
 
 # 試行の作業領域とローカル生成物
 .trials/

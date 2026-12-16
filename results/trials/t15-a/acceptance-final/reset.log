@@ -1,0 +1,4 @@
+[11:27:45] データをリセットして初期データを投入
+[main] INFO com.scalar.db.cluster.common.ConsistentHashingDistribution - Refreshed the ring for [localhost]
+[main] INFO com.scalar.db.cluster.common.ConsistentHashingDistribution - Refreshed the ring for [localhost]
+seeded 26 products (orders truncated)

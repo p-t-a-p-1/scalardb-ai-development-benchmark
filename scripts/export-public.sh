@@ -20,7 +20,8 @@ HOME_DIR="$HOME"
 case "$DEST" in "$SRC"|"$SRC"/*) echo "出力先をプロジェクトの中にはできません: $DEST" >&2; exit 2 ;; esac
 if [[ -e "$DEST" ]]; then
   [[ -f "$DEST/.public-export" ]] || { echo "既存の $DEST はこのスクリプトの出力ではないため上書きしません" >&2; exit 2; }
-  rm -rf "$DEST"
+  # 公開リポジトリの .git は残し、それ以外を作り直す（削除したファイルも反映される）
+  find "$DEST" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 fi
 mkdir -p "$DEST"
 
@@ -38,10 +39,11 @@ sanitize_tree() {
   local dir="$1"
   grep -rlI --null -e "$USER_NAME" "$dir" 2>/dev/null | xargs -0 -r perl -pi -e '
     BEGIN { ($src, $kit, $home, $user) = @ENV{qw(EXP_SRC EXP_KIT EXP_HOME EXP_USER)}; }
-    s/\Q$src\E/<repo>/g; s/\Q$kit\E/<workspace>/g; s/\Q$home\E/~/g; s/\b\Q$user\E\b/user/g;'
+    s/\Q$src\E/<repo>/g; s/\Q$kit\E/<workspace>/g; s/\Q$home\E/~/g; s/\b\Q$user\E\b/user/g;' || true
 }
 export EXP_SRC="$SRC" EXP_KIT="$KIT" EXP_HOME="$HOME_DIR" EXP_USER="$USER_NAME"
-sanitize_tree "$DEST"
+sanitize_tree_excl_git() { local d; for d in "$DEST"/* "$DEST"/.[!.]*; do [[ -e "$d" && "$(basename "$d")" != .git ]] && sanitize_tree "$d"; done; return 0; }
+sanitize_tree_excl_git
 n_tar=0
 while IFS= read -r -d '' t; do
   x="$TMP/tar"; rm -rf "$x"; mkdir -p "$x"
@@ -51,22 +53,22 @@ while IFS= read -r -d '' t; do
     tar czf "$t" -C "$x" .
     n_tar=$((n_tar + 1))
   fi
-done < <(find "$DEST" -name '*.tar.gz' -print0)
+done < <(find "$DEST" -path "$DEST/.git" -prune -o -name '*.tar.gz' -print0)
 echo "置き換えたアーカイブ: $n_tar"
 
 # 3. 検査
 fail=0
-if grep -rlI -e "$USER_NAME" -e "$HOME_DIR" "$DEST" >/dev/null 2>&1; then
-  echo "NG: ユーザー名かホームのパスが残っています:" >&2; grep -rlI -e "$USER_NAME" -e "$HOME_DIR" "$DEST" | head >&2; fail=1
+if grep -rlI --exclude-dir=.git -e "$USER_NAME" -e "$HOME_DIR" "$DEST" >/dev/null 2>&1; then
+  echo "NG: ユーザー名かホームのパスが残っています:" >&2; grep -rlI --exclude-dir=.git -e "$USER_NAME" -e "$HOME_DIR" "$DEST" | head >&2; fail=1
 fi
 while IFS= read -r -d '' t; do
   if tar xzOf "$t" 2>/dev/null | grep -qaF -e "$USER_NAME"; then echo "NG: アーカイブ内に残っています: $t" >&2; fail=1; fi
-done < <(find "$DEST" -name '*.tar.gz' -print0)
+done < <(find "$DEST" -path "$DEST/.git" -prune -o -name '*.tar.gz' -print0)
 for f in "$SRC"/config/*.local.properties; do
   [[ -f "$f" ]] || continue
   while IFS= read -r frag; do
     [[ -n "$frag" ]] || continue
-    if grep -rqF -- "$frag" "$DEST"; then echo "NG: ライセンス情報の断片が含まれています（$f）" >&2; fail=1; fi
+    if grep -rqF --exclude-dir=.git -- "$frag" "$DEST"; then echo "NG: ライセンス情報の断片が含まれています（${f}）" >&2; fail=1; fi
   done < <(grep -oE '[A-Za-z0-9+/_-]{40,}' "$f" | cut -c1-30 | sort -u)
 done
 [[ $fail -eq 0 ]] || { echo "公開用コピーの検査に失敗しました。$DEST を公開しないでください。" >&2; exit 1; }

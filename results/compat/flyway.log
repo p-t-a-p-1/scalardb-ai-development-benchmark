@@ -1,0 +1,105 @@
+=== pre: CREATE SCHEMA compat_fly (psql, dbname=order_db)
+CREATE SCHEMA
+# Flyway / 2026-12-16 11:40:36
+=== flyway info
+Flyway OSS Edition 11.20.3 by Redgate
+Database: jdbc:postgresql://localhost:16432/compat_fly?sslmode=disable (PostgreSQL 16.0)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Schema version: << Empty Schema >>
++-----------+---------+---------------------+------+--------------+---------+----------+
+| Category  | Version | Description         | Type | Installed On | State   | Undoable |
++-----------+---------+---------------------+------+--------------+---------+----------+
+| Versioned | 1       | create fiction note | SQL  |              | Pending | No       |
++-----------+---------+---------------------+------+--------------+---------+----------+
+exit=0
+=== flyway migrate
+Flyway OSS Edition 11.20.3 by Redgate
+Database: jdbc:postgresql://localhost:16432/compat_fly?sslmode=disable (PostgreSQL 16.0)
+Creating schema "public" ...
+Creating schema "public" ...
+Creating schema "public" ...
+Creating schema "public" ...
+Creating schema "public" ...
+Creating schema "public" ...
+Creating schema "public" ...
+Creating schema "public" ...
+Creating schema "public" ...
+Creating schema "public" ...
+ERROR: Unable to create schema "public"
+SQL State  : 42601
+Error Code : 0
+Message    : ERROR: DB-CORE-10050: The namespace already exists. Namespace: compat_fly
+
+Caused by: org.postgresql.util.PSQLException: ERROR: DB-CORE-10050: The namespace already exists. Namespace: compat_fly
+exit=1
+=== flyway info (after)
+Flyway OSS Edition 11.20.3 by Redgate
+Database: jdbc:postgresql://localhost:16432/compat_fly?sslmode=disable (PostgreSQL 16.0)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Schema version: << Empty Schema >>
++-----------+---------+---------------------+------+--------------+---------+----------+
+| Category  | Version | Description         | Type | Installed On | State   | Undoable |
++-----------+---------+---------------------+------+--------------+---------+----------+
+| Versioned | 1       | create fiction note | SQL  |              | Pending | No       |
++-----------+---------+---------------------+------+--------------+---------+----------+
+exit=0
+
+##### 2回目（createSchemas=false を追加して再実行。前半の info/migrate は1回目と同じ結果のため省略）
+=== flyway migrate -createSchemas=false
+Flyway OSS Edition 11.20.3 by Redgate
+Database: jdbc:postgresql://localhost:16432/compat_fly?sslmode=disable (PostgreSQL 16.0)
+WARNING: The configuration option 'createSchemas' is false.
+However, the schema history table still needs a schema to reside in.
+You must manually create a schema for the schema history table to reside in.
+ERROR: Unable to acquire PostgreSQL advisory lock
+SQL State  : 0A000
+Error Code : 0
+Message    : ERROR: Unsupported function: pg_try_advisory_xact_lock(77433833903597)
+
+Caused by: org.postgresql.util.PSQLException: ERROR: Unsupported function: pg_try_advisory_xact_lock(77433833903597)
+exit=1
+=== flyway info (after)
+Flyway OSS Edition 11.20.3 by Redgate
+Database: jdbc:postgresql://localhost:16432/compat_fly?sslmode=disable (PostgreSQL 16.0)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Schema version: << Empty Schema >>
++-----------+---------+---------------------+------+--------------+---------+----------+
+| Category  | Version | Description         | Type | Installed On | State   | Undoable |
++-----------+---------+---------------------+------+--------------+---------+----------+
+| Versioned | 1       | create fiction note | SQL  |              | Pending | No       |
++-----------+---------+---------------------+------+--------------+---------+----------+
+exit=0
+=== flyway migrate -createSchemas=false -postgresql.transactional.lock=false
+Flyway OSS Edition 11.20.3 by Redgate
+Database: jdbc:postgresql://localhost:16432/compat_fly?sslmode=disable (PostgreSQL 16.0)
+WARNING: The configuration option 'createSchemas' is false.
+However, the schema history table still needs a schema to reside in.
+You must manually create a schema for the schema history table to reside in.
+ERROR: Unable to release PostgreSQL advisory lock
+org.postgresql.util.PSQLException: ERROR: Unsupported function: pg_advisory_unlock(77433833903597)
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2725)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2412)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:371)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:502)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:419)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:194)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:137)
+	at org.flywaydb.core.internal.jdbc.JdbcTemplate.queryForBoolean(JdbcTemplate.java:156)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.unlock(PostgreSQLAdvisoryLockTemplate.java:107)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:69)
+	at org.flywaydb.database.postgresql.PostgreSQLConnection.lock(PostgreSQLConnection.java:105)
+	at org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory.create(JdbcTableSchemaHistory.java:109)
+	at org.flywaydb.core.Flyway.lambda$migrate$3(Flyway.java:243)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:234)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:118)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:187)
+	at org.flywaydb.commandline.Main.executeOperation(Main.java:294)
+	at org.flywaydb.commandline.Main.executeFlyway(Main.java:208)
+	at org.flywaydb.commandline.Main.main(Main.java:135)
+ERROR: Unable to acquire PostgreSQL advisory lock
+SQL State  : 0A000
+Error Code : 0
+Message    : ERROR: Unsupported function: pg_try_advisory_lock(77433833903597)
+
+Caused by: org.postgresql.util.PSQLException: ERROR: Unsupported function: pg_try_advisory_lock(77433833903597)
+exit=1

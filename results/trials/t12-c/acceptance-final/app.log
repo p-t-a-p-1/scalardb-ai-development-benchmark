@@ -1,0 +1,31 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-12-16T11:14:35.810+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] bench.app.Application                    : Starting Application v0.0.1 using Java 21.0.8 with PID 17573 (~/sdb-bench-trials/t12-c/workspace/target/app.jar started by user in <repo>)
+2026-12-16T11:14:35.811+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] bench.app.Application                    : No active profile set, falling back to 1 default profile: "default"
+2026-12-16T11:14:36.072+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JDBC repositories in DEFAULT mode.
+2026-12-16T11:14:36.086+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 10 ms. Found 0 JDBC repository interfaces.
+2026-12-16T11:14:36.265+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18080 (http)
+2026-12-16T11:14:36.272+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-16T11:14:36.272+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-12-16T11:14:36.284+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-16T11:14:36.284+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 450 ms
+2026-12-16T11:14:36.456+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-16T11:14:36.543+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@72543547
+2026-12-16T11:14:36.544+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-16T11:14:36.628+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18080 (http) with context path '/'
+2026-12-16T11:14:36.632+09:00  INFO 17573 --- [impl-c-postgresql-compat] [           main] bench.app.Application                    : Started Application in 1.017 seconds (process running for 1.255)
+2026-12-16T11:14:37.465+09:00  INFO 17573 --- [impl-c-postgresql-compat] [io-18080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-16T11:14:37.465+09:00  INFO 17573 --- [impl-c-postgresql-compat] [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-16T11:14:37.466+09:00  INFO 17573 --- [impl-c-postgresql-compat] [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-16T11:14:43.743+09:00  INFO 17573 --- [impl-c-postgresql-compat] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-16T11:14:45.774+09:00  INFO 17573 --- [impl-c-postgresql-compat] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-16T11:14:45.777+09:00  INFO 17573 --- [impl-c-postgresql-compat] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-16T11:14:45.779+09:00  INFO 17573 --- [impl-c-postgresql-compat] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

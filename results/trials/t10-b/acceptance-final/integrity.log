@@ -1,0 +1,86 @@
+[main] INFO com.scalar.db.cluster.common.ConsistentHashingDistribution - Refreshed the ring for [localhost]
+{
+  "integrity_pass" : true,
+  "orders" : 26,
+  "orders_cancelled" : 5,
+  "order_items" : 34,
+  "order_requests" : 26,
+  "violations" : [ ],
+  "changed_products" : {
+    "P-001" : {
+      "current" : 49,
+      "initial" : 50,
+      "placed_qty" : 1
+    },
+    "P-002" : {
+      "current" : 78,
+      "initial" : 80,
+      "placed_qty" : 2
+    },
+    "P-101" : {
+      "current" : 97,
+      "initial" : 100,
+      "placed_qty" : 3
+    },
+    "P-102" : {
+      "current" : 96,
+      "initial" : 100,
+      "placed_qty" : 4
+    },
+    "P-103" : {
+      "current" : 99,
+      "initial" : 100,
+      "placed_qty" : 1
+    },
+    "P-111" : {
+      "current" : 1,
+      "initial" : 2,
+      "placed_qty" : 1
+    },
+    "P-121" : {
+      "current" : 8,
+      "initial" : 10,
+      "placed_qty" : 2
+    },
+    "P-122" : {
+      "current" : 7,
+      "initial" : 10,
+      "placed_qty" : 3
+    },
+    "P-123" : {
+      "current" : 6,
+      "initial" : 10,
+      "placed_qty" : 4
+    },
+    "P-131" : {
+      "current" : 0,
+      "initial" : 5,
+      "placed_qty" : 5
+    },
+    "P-132" : {
+      "current" : 0,
+      "initial" : 6,
+      "placed_qty" : 6
+    },
+    "P-133" : {
+      "current" : 0,
+      "initial" : 6,
+      "placed_qty" : 6
+    },
+    "P-141" : {
+      "current" : 8,
+      "initial" : 10,
+      "placed_qty" : 2
+    },
+    "P-142" : {
+      "current" : 7,
+      "initial" : 10,
+      "placed_qty" : 3
+    },
+    "P-143" : {
+      "current" : 9,
+      "initial" : 10,
+      "placed_qty" : 1
+    }
+  }
+}

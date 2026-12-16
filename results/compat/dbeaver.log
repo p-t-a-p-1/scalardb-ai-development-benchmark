@@ -1,0 +1,5 @@
+# DBeaver / 2026-12-16 11:41:37
+/Applications/DBeaver.app CFBundleShortVersionString = 26.0.1
+DBeaver は GUI アプリで、接続テスト・テーブル閲覧・データグリッド編集を確かめるには画面操作が必要。
+ヘッドレスで接続確認だけを行う公式の CLI は確認できず、時間をかけない方針のため本検証では実行していない（未検証）。
+なお DBeaver も pgjdbc を使うため、pgjdbc の DatabaseMetaData の結果（results/compat/pgjdbc.log）が参考になるが、DBeaver 自身の動作の根拠にはしない。

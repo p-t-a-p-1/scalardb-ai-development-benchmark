@@ -1,0 +1,14 @@
+# node v25.8.1 / node-postgres via temp npm dir / 2026-12-16 11:34:21
+pg 8.23.1 { version: 'PostgreSQL 16.0 (ScalarDB frontend)' }
+== parameterized query
+[ { product_id: 'P-002', name: '架空文具 ボールペン黒', quantity: 78 } ]
+== named prepared statement
+[ { name: '架空雑貨 マグカップ' } ]
+[ { name: '架空雑貨 トートバッグ' } ]
+== transaction across namespaces (commit)
+commit OK [ { order_id: 'compat-node-1' } ] [ { quantity: 77 } ]
+== transaction rollback
+exists after rollback: [ { n: 0 } ]
+== error inside tx: conflict-style error code check (scan own write)
+ERROR code=42601 DB-CORE-10106: Scanning data already-written or already-deleted by the same transaction is not allowed. Record: Key{namespace=order_db, table=orders, partitionKey=Key{TextColumn{name=order_id, value=compat-node-3}}, clusteringKey=Optional.empty}
+== cleanup 1 1

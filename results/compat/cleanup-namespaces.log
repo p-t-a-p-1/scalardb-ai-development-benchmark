@@ -1,0 +1,24 @@
+# 使い捨て名前空間の後片付け / 2026-12-16 11:41:26
+        List of relations
+ Schema | Name | Type  |  Owner   
+--------+------+-------+----------
+ public | t    | table | scalardb
+(1 row)
+
+DROP TABLE IF EXISTS t;
+NOTICE:  Table metadata is cached for 60 s: this change takes effect for statements only after that
+DROP TABLE
+Did not find any relations.
+DROP SCHEMA compat_tmp;
+NOTICE:  Table metadata is cached for 60 s: this change takes effect for statements only after that
+DROP SCHEMA
+DROP SCHEMA compat_fly;
+NOTICE:  Table metadata is cached for 60 s: this change takes effect for statements only after that
+DROP SCHEMA
+                                                List of databases
+     Name     |  Owner   | Encoding | Locale Provider | Collate | Ctype | Locale | ICU Rules | Access privileges 
+--------------+----------+----------+-----------------+---------+-------+--------+-----------+-------------------
+ inventory_db | scalardb | UTF8     | libc            | C       | C     |        |           | 
+ order_db     | scalardb | UTF8     | libc            | C       | C     |        |           | 
+(2 rows)
+

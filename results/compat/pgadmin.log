@@ -1,0 +1,76 @@
+# pgAdmin 4 9.20 (dpage/pgadmin4:latest, linux/arm64, --network host, 127.0.0.1:16050) / 2026-12-16 11:39:30
+login page HTTP 200 csrf found: True
+login HTTP 200
+browser HTTP 200
+auth check /misc/bgprocess/ HTTP 200
+--- create server: HTTP 200
+{"node":{"_id":"3","_pid":1,"_type":"server","connected":false,"gss_authenticated":false,"icon":"icon-server-not-connected","id":"server_3","inode":true,"is_kerberos_conn":false,"is_password_saved":false,"is_tunnel_password_saved":false,"label":"scalardb-pg-compat","module":"pgadmin.node.server","replication_type":null,"server_type":"pg","shared":null,"sign_in_again":false,"tags":null,"user":null,"user_id":1,"username":"bench","version":null}}
+
+
+--- connect server: HTTP 200
+{"success":1,"errormsg":null,"info":"Server connected.","result":null,"data":{"sid":3,"did":16401,"icon":"icon-pg","connected":true,"server_type":"pg","replication_type":null,"type":"pg","version":160000,"db":"order_db","user":{},"in_recovery":null,"wal_pause":null,"is_password_saved":false,"is_tunnel_password_saved":false,"is_kerberos_conn":false,"gss_authenticated":false}}
+
+--- databases: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":[{"id":"database_16384","label":"compat_tmp","icon":"icon-database-not-connected","inode":true,"_type":"database","_id":16384,"_pid":3,"module":"pgadmin.node.database","connected":false,"tablespace":"pg_default","allowConn":true,"canCreate":true,"canDisconn":true,"canDrop":true,"isTemplate":false,"description":null},{"id":"database_16390","label":"inventory_db","icon":"icon-database-not-connected","inode":true,"_type":"database","_id":16390,"_pid":3,"module":"pgadmin.node.database","connected":false,"tablespace":"pg_default","allowConn":true,"canCreate":true,"canDisconn":true,"canDrop":true,"isTemplate":false,"description":null},{"id":"database_16401","label":"order_db","icon":"pg-icon-database","inode":true,"_type":"database","_id":16401,"_pid":3,"module":"pgadmin.node.database","connected":true,"tablespace":"pg_default","allowConn":true,"canCreate":true,"canDisconn":false,"canDrop":false,"isTemplate":false,"description":null}]}
+
+===== database compat_tmp (did=16384) connected=False
+--- connect db: HTTP 200
+{"success":1,"errormsg":"","info":"Database connected.","result":null,"data":{"icon":"pg-icon-database","already_connected":false,"connected":true,"info_prefix":"scalardb-pg-compat/compat_tmp"}}
+
+--- schemas: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":[{"id":"schema_16390","label":"inventory_db","icon":"icon-schema","inode":true,"_type":"schema","_id":16390,"_pid":16384,"module":"pgadmin.node.schema","can_create":true,"has_usage":true,"description":null},{"id":"schema_16401","label":"order_db","icon":"icon-schema","inode":true,"_type":"schema","_id":16401,"_pid":16384,"module":"pgadmin.node.schema","can_create":true,"has_usage":true,"description":null},{"id":"schema_16384","label":"public","icon":"icon-schema","inode":true,"_type":"schema","_id":16384,"_pid":16384,"module":"pgadmin.node.schema","can_create":true,"has_usage":true,"description":null}]}
+
+--- tables in inventory_db: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":[{"id":"table_16391","label":"products","icon":"icon-table","inode":true,"_type":"table","_id":16391,"_pid":16390,"module":"pgadmin.node.table","tigger_count":"0","has_enable_triggers":"0","is_partitioned":false,"description":"ScalarDB partition key (product_id)"},{"id":"table_16396","label":"stocks","icon":"icon-table","inode":true,"_type":"table","_id":16396,"_pid":16390,"module":"pgadmin.node.table","tigger_count":"0","has_enable_triggers":"0","is_partitioned":false,"description":"ScalarDB partition key (product_id)"}]}
+
+--- columns of products: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":[{"id":"column_1","label":"product_id","icon":"icon-column-not-null","inode":false,"_type":"column","_id":1,"_pid":16391,"module":"pgadmin.node.column","datatype":"text","description":null,"displaytypname":"text"},{"id":"column_2","label":"name","icon":"icon-column","inode":false,"_type":"column","_id":2,"_pid":16391,"module":"pgadmin.node.column","datatype":"text","description":null,"displaytypname":"text"},{"id":"column_3","label":"price","icon":"icon-column","inode":false,"_type":"column","_id":3,"_pid":16391,"module":"pgadmin.node.column","datatype":"bigint","description":null,"displaytypname":"bigint"}]}
+
+--- table properties products: HTTP 500
+{"success":0,"errormsg":"Cannot compare [] with {}","info":"","result":null,"data":null}
+
+--- table SQL (reverse-engineered DDL) products: HTTP 500
+{"success":0,"errormsg":"Cannot compare [] with {}","info":"","result":null,"data":null}
+
+--- tables in order_db: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":[{"id":"table_16402","label":"order_items","icon":"icon-table","inode":true,"_type":"table","_id":16402,"_pid":16401,"module":"pgadmin.node.table","tigger_count":"0","has_enable_triggers":"0","is_partitioned":false,"description":"ScalarDB partition key (order_id), clustering key (product_id)"},{"id":"table_16407","label":"order_requests","icon":"icon-table","inode":true,"_type":"table","_id":16407,"_pid":16401,"module":"pgadmin.node.table","tigger_count":"0","has_enable_triggers":"0","is_partitioned":false,"description":"ScalarDB partition key (request_id)"},{"id":"table_16412","label":"orders","icon":"icon-table","inode":true,"_type":"table","_id":16412,"_pid":16401,"module":"pgadmin.node.table","tigger_count":"0","has_enable_triggers":"0","is_partitioned":false,"description":"ScalarDB partition key (order_id)"}]}
+
+--- columns of order_items: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":[{"id":"column_1","label":"order_id","icon":"icon-column-not-null","inode":false,"_type":"column","_id":1,"_pid":16402,"module":"pgadmin.node.column","datatype":"text","description":null,"displaytypname":"text"},{"id":"column_2","label":"product_id","icon":"icon-column-not-null","inode":false,"_type":"column","_id":2,"_pid":16402,"module":"pgadmin.node.column","datatype":"text","description":null,"displaytypname":"text"},{"id":"column_3","label":"quantity","icon":"icon-column","inode":false,"_type":"column","_id":3,"_pid":16402,"module":"pgadmin.node.column","datatype":"integer","description":null,"displaytypname":"integer"},{"id":"column_4","label":"unit_price","icon":"icon-column","inode":false,"_type":"column","_id":4,"_pid":1640
+
+--- table properties order_items: HTTP 500
+{"success":0,"errormsg":"Cannot compare [] with {}","info":"","result":null,"data":null}
+
+--- table SQL (reverse-engineered DDL) order_items: HTTP 500
+{"success":0,"errormsg":"Cannot compare [] with {}","info":"","result":null,"data":null}
+
+--- tables in public: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":[{"id":"table_16385","label":"t","icon":"icon-table","inode":true,"_type":"table","_id":16385,"_pid":16384,"module":"pgadmin.node.table","tigger_count":"0","has_enable_triggers":"0","is_partitioned":false,"description":"ScalarDB partition key (id)"}]}
+
+--- columns of t: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":[{"id":"column_1","label":"id","icon":"icon-column-not-null","inode":false,"_type":"column","_id":1,"_pid":16385,"module":"pgadmin.node.column","datatype":"text","description":null,"displaytypname":"text"},{"id":"column_2","label":"v","icon":"icon-column","inode":false,"_type":"column","_id":2,"_pid":16385,"module":"pgadmin.node.column","datatype":"integer","description":null,"displaytypname":"integer"}]}
+
+--- table properties t: HTTP 500
+{"success":0,"errormsg":"Cannot compare [] with {}","info":"","result":null,"data":null}
+
+--- table SQL (reverse-engineered DDL) t: HTTP 500
+{"success":0,"errormsg":"Cannot compare [] with {}","info":"","result":null,"data":null}
+
+--- query tool init: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":{"connId":"7161984","serverVersion":160000}}
+
+--- query start: SELECT o.order_id, i.product_id, p.name FROM orders o JOIN order_items i ON o.order_id = i.order_id JOIN inventory_db.products p ON p.product_id = i.product_id LIMIT 3: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":{"status":-1,"result":null,"can_edit":false,"can_filter":false,"notifies":null}}
+
+--- poll: HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":{"status":"Success","result":[["8a82ddb5-1ca3-4e13-b7e8-f9745c646555","P-111","\u691c\u8a3c\u7528 \u5728\u5eab\u4e0d\u8db3"],["d8b5956c-3788-4b44-a25a-853f69b3eee0","P-141","\u691c\u8a3c\u7528 \u91cd\u8907\u6ce8\u6587 \u9010\u6b21"],["95bf0570-36df-4f8c-a46c-ce3aab02aca5","P-142","\u691c\u8a3c\u7528 \u91cd\u8907\u6ce8\u6587 \u540c\u6642"]],"rows_affected":3,"rows_fetched_from":1,"rows_fetched_to":3,"additional_messages":null,"notifies":null,"colinfo":[{"name":"order_id","type_code":25,"display_size":null,"internal_size":null,"precision":null,"scale":null,"null_ok":null,"table_oid":0,"table_column":0,"display_name":"order_id","pos":0},{"name":"product_id","type_code":25,"display_size":null,"internal_size":null,"precision":null,"scale":null,"null_ok":null,"table_oid":0,"table_column":0,"display_name":"product_id","pos":1},{"name":"name","type_code":25,"display_size":null,"internal_size":null,"precision":null,"scale":null,"null_ok":null,"table_oid":0,"table_column":0,"display_name":"name","pos":2}],"primary_keys":null,"types":[{"oid":25,"typname":"text"}],"client_primary_key":"__temp_PK","has_oids":false,"oids":null,"transaction_status":0,"data_obj":{"db_name":"order_db","db_id":16401},"pagination":{"page_size":3,"page_count":1,"page_no":1,"rows_from":1,"rows_to":3,"next_page":0},"server_cursor":false}}
+
+--- viewdata init (orders): HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":{"conn_id":"8326894"}}
+
+--- view_data start (orders): HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":{"status":true,"result":null,"filter_applied":true,"limit":-1,"can_edit":true,"can_filter":true,"can_insert":true,"sql":"SELECT * FROM public.orders\nORDER BY order_id ASC "}}
+
+--- view_data poll (orders): HTTP 200
+{"success":1,"errormsg":"","info":"","result":null,"data":{"status":"Success","result":[["14c0a51a-2b13-4a8e-9998-15bfd1954a58","at41-9-8f20ef1f-118b-426f-836d-80b5b9f956be","C-0001","PLACED","200","1797388073332",null],["1753fdd0-6e02-46b0-bbfe-7e82da89cda2","at11-6cc706f5-f445-4ed6-ac2f-62226d3b5a4e","C-0001","PLACED","1900","1797388074178",null],["180e961f-b029-4331-819b-d9abd47bb597","at41-5-72f1d607-b528-49bb-91b2-2622f0f50d7d","C-0001","PLACED","200","1797388073214",null],["301c1273-f1bc-4e50-a437-35b56a3e92b3","at41-3-2b6ca5ee-e107-4202-a3df-1c009b90f1e2","C-0001","PLACED","200","1797388073486",null],["478b9d4a-1dbb-460e-a14a-88b81af46f6c","at41-2-5198a814-4c3a-49a1-94fd-1169248c2d52","C-0001","PLACED","200","1797388073565",null],["4e2f2f0f-fa17-4371-a88c-c874a6940857","at30-24d282da-8283-439d-99b4-651add9e4b93","C-0001","PLACED","1200","1797388074381",null],["5fe2646f-2dea-47ae-8
+

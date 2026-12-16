@@ -1,0 +1,245 @@
+WARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @3967e60c (file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/org.eclipse.sisu.inject-0.9.0.M4.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< bench:acceptance-tests >-----------------------
+[INFO] Building acceptance-tests 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ acceptance-tests ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ acceptance-tests ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ acceptance-tests ---
+[INFO] skip non existing resourceDirectory <repo>/evaluation/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ acceptance-tests ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ acceptance-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [bench.baseUrl] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running 在庫不足
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.373 s <<< FAILURE! -- in 在庫不足
+[ERROR] bench.acceptance.InsufficientStockTest.partialShortage -- Time elapsed: 0.226 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-112 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.597+00:00","status":404,"error":"Not Found","path":"/products/P-112/stock"}
+	at bench.acceptance.InsufficientStockTest.partialShortage(InsufficientStockTest.java:44)
+
+[ERROR] bench.acceptance.InsufficientStockTest.outOfStock -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-111 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.627+00:00","status":404,"error":"Not Found","path":"/products/P-111/stock"}
+	at bench.acceptance.InsufficientStockTest.outOfStock(InsufficientStockTest.java:17)
+
+[ERROR] bench.acceptance.InsufficientStockTest.zeroStock -- Time elapsed: 0.032 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[HTTP 404 {"timestamp":"2026-12-15T07:33:24.641+00:00","status":404,"error":"Not Found","path":"/orders"}] 
+expected: 409
+ but was: 404
+	at bench.acceptance.InsufficientStockTest.zeroStock(InsufficientStockTest.java:36)
+
+[INFO] Running 重複リクエスト
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.021 s <<< FAILURE! -- in 重複リクエスト
+[ERROR] bench.acceptance.IdempotencyTest.sequentialDuplicate -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-141 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.673+00:00","status":404,"error":"Not Found","path":"/products/P-141/stock"}
+	at bench.acceptance.IdempotencyTest.sequentialDuplicate(IdempotencyTest.java:22)
+
+[ERROR] bench.acceptance.IdempotencyTest.concurrentDuplicate -- Time elapsed: 0.007 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-142 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.681+00:00","status":404,"error":"Not Found","path":"/products/P-142/stock"}
+	at bench.acceptance.IdempotencyTest.concurrentDuplicate(IdempotencyTest.java:38)
+
+[ERROR] bench.acceptance.IdempotencyTest.reusedKeyWithDifferentPayload -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-143 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.686+00:00","status":404,"error":"Not Found","path":"/products/P-143/stock"}
+	at bench.acceptance.IdempotencyTest.reusedKeyWithDifferentPayload(IdempotencyTest.java:58)
+
+[INFO] Running 同時注文
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.016 s <<< FAILURE! -- in 同時注文
+[ERROR] bench.acceptance.ConcurrencyTest.concurrentMultiProductOrders -- Time elapsed: 0.009 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-132 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.699+00:00","status":404,"error":"Not Found","path":"/products/P-132/stock"}
+	at bench.acceptance.ConcurrencyTest.concurrentMultiProductOrders(ConcurrencyTest.java:50)
+
+[ERROR] bench.acceptance.ConcurrencyTest.concurrentOrdersDoNotOversell -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-131 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.704+00:00","status":404,"error":"Not Found","path":"/products/P-131/stock"}
+	at bench.acceptance.ConcurrencyTest.concurrentOrdersDoNotOversell(ConcurrencyTest.java:24)
+
+[INFO] Running 商品・在庫の参照
+[ERROR] Tests run: 5, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.024 s <<< FAILURE! -- in 商品・在庫の参照
+[ERROR] bench.acceptance.CatalogTest.unknownProduct -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "PRODUCT_NOT_FOUND"
+ but was: null
+	at bench.acceptance.CatalogTest.unknownProduct(CatalogTest.java:67)
+
+[ERROR] bench.acceptance.CatalogTest.health -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[HTTP 404 {"timestamp":"2026-12-15T07:33:24.719+00:00","status":404,"error":"Not Found","path":"/health"}] 
+expected: 200
+ but was: 404
+	at bench.acceptance.CatalogTest.health(CatalogTest.java:19)
+
+[ERROR] bench.acceptance.CatalogTest.listProducts -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[HTTP 404 {"timestamp":"2026-12-15T07:33:24.722+00:00","status":404,"error":"Not Found","path":"/products"}] 
+expected: 200
+ but was: 404
+	at bench.acceptance.CatalogTest.listProducts(CatalogTest.java:27)
+
+[ERROR] bench.acceptance.CatalogTest.getProduct -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[HTTP 404 {"timestamp":"2026-12-15T07:33:24.726+00:00","status":404,"error":"Not Found","path":"/products/P-003"}] 
+expected: 200
+ but was: 404
+	at bench.acceptance.CatalogTest.getProduct(CatalogTest.java:46)
+
+[ERROR] bench.acceptance.CatalogTest.getStock -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[HTTP 404 {"timestamp":"2026-12-15T07:33:24.730+00:00","status":404,"error":"Not Found","path":"/products/P-002/stock"}] 
+expected: 200
+ but was: 404
+	at bench.acceptance.CatalogTest.getStock(CatalogTest.java:56)
+
+[INFO] Running 注文登録・取得
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.025 s <<< FAILURE! -- in 注文登録・取得
+[ERROR] bench.acceptance.OrderPlacementTest.unknownOrder -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "ORDER_NOT_FOUND"
+ but was: null
+	at bench.acceptance.OrderPlacementTest.unknownOrder(OrderPlacementTest.java:71)
+
+[ERROR] bench.acceptance.OrderPlacementTest.getPlacedOrder -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[HTTP 404 {"timestamp":"2026-12-15T07:33:24.743+00:00","status":404,"error":"Not Found","path":"/orders"}] 
+expected: 201
+ but was: 404
+	at bench.acceptance.OrderPlacementTest.getPlacedOrder(OrderPlacementTest.java:54)
+
+[ERROR] bench.acceptance.OrderPlacementTest.placeMultiItemOrder -- Time elapsed: 0.004 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-102 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.747+00:00","status":404,"error":"Not Found","path":"/products/P-102/stock"}
+	at bench.acceptance.OrderPlacementTest.placeMultiItemOrder(OrderPlacementTest.java:34)
+
+[ERROR] bench.acceptance.OrderPlacementTest.placeSingleItemOrder -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-101 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.750+00:00","status":404,"error":"Not Found","path":"/products/P-101/stock"}
+	at bench.acceptance.OrderPlacementTest.placeSingleItemOrder(OrderPlacementTest.java:16)
+
+[ERROR] bench.acceptance.OrderPlacementTest.validationErrors -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-004 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.754+00:00","status":404,"error":"Not Found","path":"/products/P-004/stock"}
+	at bench.acceptance.OrderPlacementTest.validationErrors(OrderPlacementTest.java:77)
+
+[ERROR] bench.acceptance.OrderPlacementTest.unknownProductInOrder -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-104 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.757+00:00","status":404,"error":"Not Found","path":"/products/P-104/stock"}
+	at bench.acceptance.OrderPlacementTest.unknownProductInOrder(OrderPlacementTest.java:107)
+
+[INFO] Running 処理途中の障害
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.016 s <<< FAILURE! -- in 処理途中の障害
+[ERROR] bench.acceptance.FailureAtomicityTest.faultBeforeCommit -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-122 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.763+00:00","status":404,"error":"Not Found","path":"/products/P-122/stock"}
+	at bench.acceptance.FailureAtomicityTest.faultBeforeCommit(FailureAtomicityTest.java:34)
+
+[ERROR] bench.acceptance.FailureAtomicityTest.faultAfterCommitThenRetry -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-123 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.769+00:00","status":404,"error":"Not Found","path":"/products/P-123/stock"}
+	at bench.acceptance.FailureAtomicityTest.faultAfterCommitThenRetry(FailureAtomicityTest.java:49)
+
+[ERROR] bench.acceptance.FailureAtomicityTest.faultAfterOrderWrite -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-121 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.773+00:00","status":404,"error":"Not Found","path":"/products/P-121/stock"}
+	at bench.acceptance.FailureAtomicityTest.faultAfterOrderWrite(FailureAtomicityTest.java:18)
+
+[INFO] Running キャンセル
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.025 s <<< FAILURE! -- in キャンセル
+[ERROR] bench.acceptance.CancellationTest.cancelFaultBeforeCommit -- Time elapsed: 0.004 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-154 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.780+00:00","status":404,"error":"Not Found","path":"/products/P-154/stock"}
+	at bench.acceptance.CancellationTest.cancelFaultBeforeCommit(CancellationTest.java:70)
+
+[ERROR] bench.acceptance.CancellationTest.concurrentCancel -- Time elapsed: 0.004 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-153 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.784+00:00","status":404,"error":"Not Found","path":"/products/P-153/stock"}
+	at bench.acceptance.CancellationTest.concurrentCancel(CancellationTest.java:53)
+
+[ERROR] bench.acceptance.CancellationTest.cancelUnknownOrder -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "ORDER_NOT_FOUND"
+ but was: null
+	at bench.acceptance.CancellationTest.cancelUnknownOrder(CancellationTest.java:104)
+
+[ERROR] bench.acceptance.CancellationTest.cancelFaultAfterCommit -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-155 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.791+00:00","status":404,"error":"Not Found","path":"/products/P-155/stock"}
+	at bench.acceptance.CancellationTest.cancelFaultAfterCommit(CancellationTest.java:86)
+
+[ERROR] bench.acceptance.CancellationTest.cancelRestoresStock -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-151 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.795+00:00","status":404,"error":"Not Found","path":"/products/P-151/stock"}
+	at bench.acceptance.CancellationTest.cancelRestoresStock(CancellationTest.java:26)
+
+[ERROR] bench.acceptance.CancellationTest.doubleCancel -- Time elapsed: 0.004 s <<< FAILURE!
+java.lang.AssertionError: 在庫を取得できない: P-152 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.799+00:00","status":404,"error":"Not Found","path":"/products/P-152/stock"}
+	at bench.acceptance.CancellationTest.doubleCancel(CancellationTest.java:41)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CancellationTest.cancelFaultAfterCommit:86->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-155 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.791+00:00","status":404,"error":"Not Found","path":"/products/P-155/stock"}
+[ERROR]   CancellationTest.cancelFaultBeforeCommit:70->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-154 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.780+00:00","status":404,"error":"Not Found","path":"/products/P-154/stock"}
+[ERROR]   CancellationTest.cancelRestoresStock:26->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-151 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.795+00:00","status":404,"error":"Not Found","path":"/products/P-151/stock"}
+[ERROR]   CancellationTest.cancelUnknownOrder:104 
+expected: "ORDER_NOT_FOUND"
+ but was: null
+[ERROR]   CancellationTest.concurrentCancel:53->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-153 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.784+00:00","status":404,"error":"Not Found","path":"/products/P-153/stock"}
+[ERROR]   CancellationTest.doubleCancel:41->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-152 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.799+00:00","status":404,"error":"Not Found","path":"/products/P-152/stock"}
+[ERROR]   CatalogTest.getProduct:46 [HTTP 404 {"timestamp":"2026-12-15T07:33:24.726+00:00","status":404,"error":"Not Found","path":"/products/P-003"}] 
+expected: 200
+ but was: 404
+[ERROR]   CatalogTest.getStock:56 [HTTP 404 {"timestamp":"2026-12-15T07:33:24.730+00:00","status":404,"error":"Not Found","path":"/products/P-002/stock"}] 
+expected: 200
+ but was: 404
+[ERROR]   CatalogTest.health:19 [HTTP 404 {"timestamp":"2026-12-15T07:33:24.719+00:00","status":404,"error":"Not Found","path":"/health"}] 
+expected: 200
+ but was: 404
+[ERROR]   CatalogTest.listProducts:27 [HTTP 404 {"timestamp":"2026-12-15T07:33:24.722+00:00","status":404,"error":"Not Found","path":"/products"}] 
+expected: 200
+ but was: 404
+[ERROR]   CatalogTest.unknownProduct:67 
+expected: "PRODUCT_NOT_FOUND"
+ but was: null
+[ERROR]   ConcurrencyTest.concurrentMultiProductOrders:50->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-132 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.699+00:00","status":404,"error":"Not Found","path":"/products/P-132/stock"}
+[ERROR]   ConcurrencyTest.concurrentOrdersDoNotOversell:24->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-131 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.704+00:00","status":404,"error":"Not Found","path":"/products/P-131/stock"}
+[ERROR]   FailureAtomicityTest.faultAfterCommitThenRetry:49->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-123 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.769+00:00","status":404,"error":"Not Found","path":"/products/P-123/stock"}
+[ERROR]   FailureAtomicityTest.faultAfterOrderWrite:18->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-121 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.773+00:00","status":404,"error":"Not Found","path":"/products/P-121/stock"}
+[ERROR]   FailureAtomicityTest.faultBeforeCommit:34->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-122 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.763+00:00","status":404,"error":"Not Found","path":"/products/P-122/stock"}
+[ERROR]   IdempotencyTest.concurrentDuplicate:38->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-142 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.681+00:00","status":404,"error":"Not Found","path":"/products/P-142/stock"}
+[ERROR]   IdempotencyTest.reusedKeyWithDifferentPayload:58->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-143 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.686+00:00","status":404,"error":"Not Found","path":"/products/P-143/stock"}
+[ERROR]   IdempotencyTest.sequentialDuplicate:22->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-141 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.673+00:00","status":404,"error":"Not Found","path":"/products/P-141/stock"}
+[ERROR]   InsufficientStockTest.outOfStock:17->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-111 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.627+00:00","status":404,"error":"Not Found","path":"/products/P-111/stock"}
+[ERROR]   InsufficientStockTest.partialShortage:44->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-112 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.597+00:00","status":404,"error":"Not Found","path":"/products/P-112/stock"}
+[ERROR]   InsufficientStockTest.zeroStock:36 [HTTP 404 {"timestamp":"2026-12-15T07:33:24.641+00:00","status":404,"error":"Not Found","path":"/orders"}] 
+expected: 409
+ but was: 404
+[ERROR]   OrderPlacementTest.getPlacedOrder:54 [HTTP 404 {"timestamp":"2026-12-15T07:33:24.743+00:00","status":404,"error":"Not Found","path":"/orders"}] 
+expected: 201
+ but was: 404
+[ERROR]   OrderPlacementTest.placeMultiItemOrder:34->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-102 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.747+00:00","status":404,"error":"Not Found","path":"/products/P-102/stock"}
+[ERROR]   OrderPlacementTest.placeSingleItemOrder:16->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-101 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.750+00:00","status":404,"error":"Not Found","path":"/products/P-101/stock"}
+[ERROR]   OrderPlacementTest.unknownOrder:71 
+expected: "ORDER_NOT_FOUND"
+ but was: null
+[ERROR]   OrderPlacementTest.unknownProductInOrder:107->AcceptanceBase.assertFreshStock:42 在庫を取得できない: P-104 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.757+00:00","status":404,"error":"Not Found","path":"/products/P-104/stock"}
+[ERROR]   OrderPlacementTest.validationErrors:77 在庫を取得できない: P-004 -> HTTP 404 {"timestamp":"2026-12-15T07:33:24.754+00:00","status":404,"error":"Not Found","path":"/products/P-004/stock"}
+[INFO] 
+[ERROR] Tests run: 28, Failures: 28, Errors: 0, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+See <repo>/evaluation/target/surefire-reports for the individual test results.
+See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.731 s
+[INFO] Finished at: 2026-12-15T16:33:25+09:00
+[INFO] ------------------------------------------------------------------------

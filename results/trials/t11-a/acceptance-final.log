@@ -1,0 +1,12 @@
+[acceptance] build=ok app=started passed=28/28 integrity_tests=17/17 integrity_verifier=True
+[11:11:07] build: ~/sdb-bench-trials/t11-a/workspace
+[11:11:12] start app on :18080
+[11:11:14] acceptance tests against http://localhost:18080
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.274 s -- in 在庫不足
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.352 s -- in 重複リクエスト
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.862 s -- in 同時注文
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in 商品・在庫の参照
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.191 s -- in 注文登録・取得
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 s -- in 処理途中の障害
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.398 s -- in キャンセル
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0

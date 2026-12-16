@@ -1,0 +1,27 @@
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-12-16T10:44:37.910+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] bench.app.Application                    : Starting Application v0.0.1 using Java 21.0.8 with PID 9896 (~/sdb-bench-trials/t07-a/workspace/target/app.jar started by user in <repo>)
+2026-12-16T10:44:37.911+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] bench.app.Application                    : No active profile set, falling back to 1 default profile: "default"
+2026-12-16T10:44:38.556+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18080 (http)
+2026-12-16T10:44:38.567+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-16T10:44:38.567+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-12-16T10:44:38.587+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-16T10:44:38.588+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 632 ms
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-12-16T10:44:38.721+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] c.s.d.c.c.ConsistentHashingDistribution  : Refreshed the ring for [localhost]
+2026-12-16T10:44:39.028+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18080 (http) with context path '/'
+2026-12-16T10:44:39.062+09:00  INFO 9896 --- [impl-a-transaction-api] [           main] bench.app.Application                    : Started Application in 1.346 seconds (process running for 1.735)
+2026-12-16T10:44:39.397+09:00  INFO 9896 --- [impl-a-transaction-api] [io-18080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-16T10:44:39.397+09:00  INFO 9896 --- [impl-a-transaction-api] [io-18080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-16T10:44:39.398+09:00  INFO 9896 --- [impl-a-transaction-api] [io-18080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-16T10:44:47.910+09:00  INFO 9896 --- [impl-a-transaction-api] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-16T10:44:49.942+09:00  INFO 9896 --- [impl-a-transaction-api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete

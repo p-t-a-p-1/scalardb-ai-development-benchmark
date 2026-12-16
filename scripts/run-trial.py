@@ -316,7 +316,12 @@ def run(args) -> int:
     if not args.dry_run and not cluster_healthy():
         sys.exit("ScalarDB Cluster が healthy ではありません。scripts/up.sh を実行してください。")
 
-    agent_version = sh(["claude", "--version"]).stdout.strip()
+    if shutil.which("claude") is None:
+        if not args.dry_run:
+            sys.exit("claude（Claude Code CLI）が見つかりません。インストールして PATH を通してください。")
+        agent_version = "(claude not found)"
+    else:
+        agent_version = sh(["claude", "--version"]).stdout.strip()
     trial_dir = trials_root / trial_id
     trial_dir.mkdir(parents=True, exist_ok=False)
     result_dir = RESULTS_DIR / "trials" / trial_id

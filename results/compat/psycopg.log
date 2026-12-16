@@ -1,0 +1,15 @@
+# uv run --with 'psycopg[binary]' / 2026-12-16 11:34:00
+Installed 3 packages in 20ms
+psycopg 3.3.10 libpq 180007 server_version 160000
+== parameterized query (server-side binding, default)
+[('P-001', '架空文具 ノートA5', 48)]
+== prepared statement (prepare=True)
+('架空文具 ボールペン黒',)
+== transaction across namespaces (commit)
+commit OK; order: ('compat-py-1', 'CREATED') stock P-001: (47,)
+== transaction rollback
+rolled back; exists: (0,)
+== nested transaction() (uses SAVEPOINT)
+nested OK
+== cleanup + restore stock
+done

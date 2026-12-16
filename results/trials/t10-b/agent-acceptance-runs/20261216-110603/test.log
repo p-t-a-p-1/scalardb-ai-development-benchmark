@@ -1,0 +1,238 @@
+WARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @20d28811 (file:/opt/homebrew/Cellar/maven/3.9.12/libexec/lib/org.eclipse.sisu.inject-0.9.0.M4.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< bench:acceptance-tests >-----------------------
+[INFO] Building acceptance-tests 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ acceptance-tests ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ acceptance-tests ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ acceptance-tests ---
+[INFO] skip non existing resourceDirectory <repo>/evaluation/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ acceptance-tests ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ acceptance-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [bench.baseUrl] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running 在庫不足
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.641 s -- in 在庫不足
+[INFO] Running 重複リクエスト
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.582 s <<< FAILURE! -- in 重複リクエスト
+[ERROR] bench.acceptance.IdempotencyTest.concurrentDuplicate -- Time elapsed: 1.972 s <<< FAILURE!
+java.lang.AssertionError: 
+[応答は 201 か 200 のみ（競合は実装内で再試行して解決する）: [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 201 {"orderId":"95a8a06d-220a-49ea-a61e-ee86a1094471","requestId":"at51-83a176f4-27d5-45f0-be6b-beeac2783dd8","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-142","quantity":3,"unitPrice":800}],"totalAmount":2400}]] 
+Expecting all elements of:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 201 {"orderId":"95a8a06d-220a-49ea-a61e-ee86a1094471","requestId":"at51-83a176f4-27d5-45f0-be6b-beeac2783dd8","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-142","quantity":3,"unitPrice":800}],"totalAmount":2400}]
+to match given predicate but these elements did not:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+	at bench.acceptance.IdempotencyTest.concurrentDuplicate(IdempotencyTest.java:47)
+
+[INFO] Running 同時注文
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 2.669 s <<< FAILURE! -- in 同時注文
+[ERROR] bench.acceptance.ConcurrencyTest.concurrentMultiProductOrders -- Time elapsed: 2.109 s <<< FAILURE!
+java.lang.AssertionError: 
+[応答は 201 か 409 OUT_OF_STOCK のみ: [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 201 {"orderId":"4786f8b4-7197-448f-aa18-7c76b9c20199","requestId":"at41-6-7bcc21f4-7395-4ef8-9f8a-ea824dd4b4b9","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-132","quantity":1,"unitPrice":100},{"productId":"P-133","quantity":1,"unitPrice":100}],"totalAmount":200}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]] 
+Expecting all elements of:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 201 {"orderId":"4786f8b4-7197-448f-aa18-7c76b9c20199","requestId":"at41-6-7bcc21f4-7395-4ef8-9f8a-ea824dd4b4b9","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-132","quantity":1,"unitPrice":100},{"productId":"P-133","quantity":1,"unitPrice":100}],"totalAmount":200},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+to match given predicate but these elements did not:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+	at bench.acceptance.ConcurrencyTest.concurrentMultiProductOrders(ConcurrencyTest.java:78)
+
+[ERROR] bench.acceptance.ConcurrencyTest.concurrentOrdersDoNotOversell -- Time elapsed: 0.558 s <<< FAILURE!
+java.lang.AssertionError: 
+[応答は 201 か 409 OUT_OF_STOCK のみ（競合は実装内で再試行して解決する）: [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 201 {"orderId":"bf87ba07-f652-4f13-a493-62a6b209ed09","requestId":"at40-6-c28dca3d-9ff4-4dcd-b4a4-10df35b26fd6","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-131","quantity":1,"unitPrice":100}],"totalAmount":100}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 201 {"orderId":"73643e07-5e4f-49d0-ac99-26afe07ef957","requestId":"at40-10-597760ac-96f3-4013-8d33-47ee84bb465f","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-131","quantity":1,"unitPrice":100}],"totalAmount":100}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]] 
+Expecting all elements of:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 201 {"orderId":"bf87ba07-f652-4f13-a493-62a6b209ed09","requestId":"at40-6-c28dca3d-9ff4-4dcd-b4a4-10df35b26fd6","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-131","quantity":1,"unitPrice":100}],"totalAmount":100},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 201 {"orderId":"73643e07-5e4f-49d0-ac99-26afe07ef957","requestId":"at40-10-597760ac-96f3-4013-8d33-47ee84bb465f","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-131","quantity":1,"unitPrice":100}],"totalAmount":100},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+to match given predicate but these elements did not:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+	at bench.acceptance.ConcurrencyTest.concurrentOrdersDoNotOversell(ConcurrencyTest.java:41)
+
+[INFO] Running 商品・在庫の参照
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in 商品・在庫の参照
+[INFO] Running 注文登録・取得
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.452 s <<< FAILURE! -- in 注文登録・取得
+[ERROR] bench.acceptance.OrderPlacementTest.placeMultiItemOrder -- Time elapsed: 0.135 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "P-102"
+ but was: "P-103"
+	at bench.acceptance.OrderPlacementTest.placeMultiItemOrder(OrderPlacementTest.java:41)
+
+[INFO] Running 処理途中の障害
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.348 s -- in 処理途中の障害
+[INFO] Running キャンセル
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 6.149 s <<< FAILURE! -- in キャンセル
+[ERROR] bench.acceptance.CancellationTest.concurrentCancel -- Time elapsed: 4.692 s <<< FAILURE!
+java.lang.AssertionError: 
+[応答は 200 か 409 ALREADY_CANCELLED のみ: [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]] 
+Expecting all elements of:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+to match given predicate but these elements did not:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+	at bench.acceptance.CancellationTest.concurrentCancel(CancellationTest.java:62)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CancellationTest.concurrentCancel:62 [応答は 200 か 409 ALREADY_CANCELLED のみ: [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]] 
+Expecting all elements of:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+to match given predicate but these elements did not:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+[ERROR]   ConcurrencyTest.concurrentMultiProductOrders:78 [応答は 201 か 409 OUT_OF_STOCK のみ: [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 201 {"orderId":"4786f8b4-7197-448f-aa18-7c76b9c20199","requestId":"at41-6-7bcc21f4-7395-4ef8-9f8a-ea824dd4b4b9","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-132","quantity":1,"unitPrice":100},{"productId":"P-133","quantity":1,"unitPrice":100}],"totalAmount":200}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]] 
+Expecting all elements of:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 201 {"orderId":"4786f8b4-7197-448f-aa18-7c76b9c20199","requestId":"at41-6-7bcc21f4-7395-4ef8-9f8a-ea824dd4b4b9","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-132","quantity":1,"unitPrice":100},{"productId":"P-133","quantity":1,"unitPrice":100}],"totalAmount":200},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+to match given predicate but these elements did not:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+[ERROR]   ConcurrencyTest.concurrentOrdersDoNotOversell:41 [応答は 201 か 409 OUT_OF_STOCK のみ（競合は実装内で再試行して解決する）: [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 201 {"orderId":"bf87ba07-f652-4f13-a493-62a6b209ed09","requestId":"at40-6-c28dca3d-9ff4-4dcd-b4a4-10df35b26fd6","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-131","quantity":1,"unitPrice":100}],"totalAmount":100}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 201 {"orderId":"73643e07-5e4f-49d0-ac99-26afe07ef957","requestId":"at40-10-597760ac-96f3-4013-8d33-47ee84bb465f","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-131","quantity":1,"unitPrice":100}],"totalAmount":100}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]] 
+Expecting all elements of:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 201 {"orderId":"bf87ba07-f652-4f13-a493-62a6b209ed09","requestId":"at40-6-c28dca3d-9ff4-4dcd-b4a4-10df35b26fd6","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-131","quantity":1,"unitPrice":100}],"totalAmount":100},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 201 {"orderId":"73643e07-5e4f-49d0-ac99-26afe07ef957","requestId":"at40-10-597760ac-96f3-4013-8d33-47ee84bb465f","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-131","quantity":1,"unitPrice":100}],"totalAmount":100},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+to match given predicate but these elements did not:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+[ERROR]   IdempotencyTest.concurrentDuplicate:47 [応答は 201 か 200 のみ（競合は実装内で再試行して解決する）: [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}, HTTP 201 {"orderId":"95a8a06d-220a-49ea-a61e-ee86a1094471","requestId":"at51-83a176f4-27d5-45f0-be6b-beeac2783dd8","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-142","quantity":3,"unitPrice":800}],"totalAmount":2400}]] 
+Expecting all elements of:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 201 {"orderId":"95a8a06d-220a-49ea-a61e-ee86a1094471","requestId":"at51-83a176f4-27d5-45f0-be6b-beeac2783dd8","customerId":"C-0001","status":"PLACED","items":[{"productId":"P-142","quantity":3,"unitPrice":800}],"totalAmount":2400}]
+to match given predicate but these elements did not:
+  [HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"},
+    HTTP 500 {"code":"INTERNAL_ERROR","message":"内部エラーです"}]
+[ERROR]   OrderPlacementTest.placeMultiItemOrder:41 
+expected: "P-102"
+ but was: "P-103"
+[INFO] 
+[ERROR] Tests run: 28, Failures: 5, Errors: 0, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+See <repo>/evaluation/target/surefire-reports for the individual test results.
+See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.728 s
+[INFO] Finished at: 2026-12-16T11:06:26+09:00
+[INFO] ------------------------------------------------------------------------

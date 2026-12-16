@@ -1,0 +1,66 @@
+# pgjdbc 42.7.8 / 2026-12-16 11:30:46
+== connect: PostgreSQL 16.0 / driver PostgreSQL JDBC Driver 42.7.8
+default isolation=2 conn isolation=2
+== getCatalogs
+  inventory_db
+  order_db
+== getSchemas
+  information_schema
+  inventory_db
+  pg_catalog
+  public
+== getTables(null,null,%,TABLE)
+  inventory_db.products type=TABLE
+  inventory_db.stocks type=TABLE
+  public.order_items type=TABLE
+  public.order_requests type=TABLE
+  public.orders type=TABLE
+== getColumns(public.orders)
+  order_id text nullable=NO
+  request_id text nullable=YES
+  customer_id text nullable=YES
+  status text nullable=YES
+  total_amount int8 nullable=YES
+  created_at int8 nullable=YES
+  cancelled_at int8 nullable=YES
+== getColumns(inventory_db.stocks)
+  product_id text
+  quantity int4
+== getPrimaryKeys(public.order_items)
+  order_id seq=1 pk=order_items_pkey
+  product_id seq=2 pk=order_items_pkey
+== getIndexInfo(public.orders)
+  orders_pkey order_id
+== getImportedKeys(public.order_items)
+  rows=0
+== PreparedStatement batch (3 rows, autocommit)
+  executeBatch=[1, 1, 1]
+== batch (autocommit=false, then commit)
+  executeBatch=[1, 1, 1]
+  commit OK
+  compat-jdbc-b1 CANCELLED
+  compat-jdbc-b2 CANCELLED
+  compat-jdbc-b3 CANCELLED
+== transaction across order_db (PostgreSQL) and inventory_db (MySQL)
+  update stocks=1
+  commit OK
+  stock P-001 before=49 after=48 order exists=true
+== cross-namespace rollback
+  rollback OK
+  stock P-001=48 order x2 exists=false
+== write conflict (two connections, same row inventory_db.stocks P-002)
+  c1 read=78 c2 read=78
+  c1 update=1
+  c2 update=1
+  c1 commit OK
+  c2 commit -> SQLException SQLSTATE=40001 message=ERROR: DB-CORE-20013: A conflict occurred. Either a record being inserted already exists or is being written by another transaction, or a record being updated or deleted has been modified by another transaction. Details: DB-CORE-20000: No mutation was applied. Mutations: [{Type: Put, Table: inventory_db.stocks, Partition Key: Key{TextColumn{name=product_id, value=P-002}}, Clustering Key: Optional.empty, Condition: Optional[PutIf{expressions=[ConditionalExpression{column=TextColumn{name=tx_id, value=14e6e196-a467-4363-95ce-491941003aae}, operator=EQ}]}]}]. Transaction ID: 8bc62fa5-e358-4327-8c8e-f095da4f47e0
+  final P-002=77
+== SELECT ... FOR UPDATE (c1 holds, c2 updates same row P-003)
+  c1 SELECT FOR UPDATE ok, quantity=30
+  c2 autocommit update=1 elapsed_ms=8 (c1 still open -> not blocked)
+  c1 update+commit after c2 -> SQLException SQLSTATE=40001 message=ERROR: DB-CORE-20013: A conflict occurred. Either a record being inserted already exists or is being written by another transaction, or a record being updated or deleted has been modified by another transaction. Details: DB-CORE-20000: No mutation was applied. Mutations: [{Type: Put, Table: inventory_db.stocks, Partition Key: Key{TextColumn{name=product_id, value=P-003}}, Clustering Key: Optional.empty, Condition: Optional[PutIf{expressions=[ConditionalExpression{column=TextColumn{name=tx_id, value=8c11cbd4-da43-4e59-b7fb-bfc85d956d11}, operator=EQ}]}]}]. Transaction ID: fc124285-1a54-42d4-af69-19670fa92971
+  final P-003=29 (original 30)
+== scan including own write in same tx
+  PK read own write: found=true
+  scan -> SQLException SQLSTATE=42601 message=ERROR: DB-CORE-10106: Scanning data already-written or already-deleted by the same transaction is not allowed. Record: Key{namespace=order_db, table=orders, partitionKey=Key{TextColumn{name=order_id, value=compat-jdbc-s1}}, clusteringKey=Optional.empty}
+== cleanup: delete 4 rows

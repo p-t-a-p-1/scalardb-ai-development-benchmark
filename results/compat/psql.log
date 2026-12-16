@@ -1,0 +1,167 @@
+=== version / connect
+select version()
+               version               
+-------------------------------------
+ PostgreSQL 16.0 (ScalarDB frontend)
+(1 row)
+
+show server_version
+ server_version 
+----------------
+ 16.0
+(1 row)
+
+show transaction_isolation
+ transaction_isolation 
+-----------------------
+ read committed
+(1 row)
+
+=== \dt
+             List of relations
+ Schema |      Name      | Type  |  Owner   
+--------+----------------+-------+----------
+ public | order_items    | table | scalardb
+ public | order_requests | table | scalardb
+ public | orders         | table | scalardb
+(3 rows)
+
+=== \dt inventory_db.*
+             List of relations
+    Schema    |   Name   | Type  |  Owner   
+--------------+----------+-------+----------
+ inventory_db | products | table | scalardb
+ inventory_db | stocks   | table | scalardb
+(2 rows)
+
+=== \d orders
+                 Table "public.orders"
+    Column    |  Type  | Collation | Nullable | Default 
+--------------+--------+-----------+----------+---------
+ order_id     | text   |           | not null | 
+ request_id   | text   |           |          | 
+ customer_id  | text   |           |          | 
+ status       | text   |           |          | 
+ total_amount | bigint |           |          | 
+ created_at   | bigint |           |          | 
+ cancelled_at | bigint |           |          | 
+Indexes:
+    "orders_pkey" PRIMARY KEY, btree (order_id)
+
+=== \d inventory_db.stocks
+              Table "inventory_db.stocks"
+   Column   |  Type   | Collation | Nullable | Default 
+------------+---------+-----------+----------+---------
+ product_id | text    |           | not null | 
+ quantity   | integer |           |          | 
+Indexes:
+    "stocks_pkey" PRIMARY KEY, btree (product_id)
+
+=== \dn
+     List of schemas
+     Name     |  Owner   
+--------------+----------
+ inventory_db | scalardb
+ public       | scalardb
+(2 rows)
+
+=== \l
+                                                List of databases
+     Name     |  Owner   | Encoding | Locale Provider | Collate | Ctype | Locale | ICU Rules | Access privileges 
+--------------+----------+----------+-----------------+---------+-------+--------+-----------+-------------------
+ inventory_db | scalardb | UTF8     | libc            | C       | C     |        |           | 
+ order_db     | scalardb | UTF8     | libc            | C       | C     |        |           | 
+(2 rows)
+
+=== JOIN across namespaces
+select p.product_id, p.name, p.price, s.quantity from inventory_db.products p join inventory_db.stocks s on p.product_id=s.product_id order by p.product_id limit 5
+ product_id |             name              | price | quantity 
+------------+-------------------------------+-------+----------
+ P-001      | 架空文具 ノートA5             |   220 |       49
+ P-002      | 架空文具 ボールペン黒         |   120 |       78
+ P-003      | 架空雑貨 マグカップ           |   980 |       30
+ P-004      | 架空雑貨 トートバッグ         |  1500 |       20
+ P-005      | 架空食品 ドリップコーヒー10袋 |  1280 |        0
+(5 rows)
+
+select o.order_id, i.product_id, i.quantity, p.name from orders o join order_items i on o.order_id=i.order_id join inventory_db.products p on p.product_id=i.product_id limit 5
+               order_id               | product_id | quantity |           name            
+--------------------------------------+------------+----------+---------------------------
+ 8a82ddb5-1ca3-4e13-b7e8-f9745c646555 | P-111      |        1 | 検証用 在庫不足
+ d8b5956c-3788-4b44-a25a-853f69b3eee0 | P-141      |        2 | 検証用 重複注文 逐次
+ 95bf0570-36df-4f8c-a46c-ce3aab02aca5 | P-142      |        3 | 検証用 重複注文 同時
+ 87cc564f-ed5a-489c-aca5-568bbe4b2d82 | P-143      |        1 | 検証用 リクエストID再利用
+ 180e961f-b029-4331-819b-d9abd47bb597 | P-132      |        1 | 検証用 同時注文 複数商品1
+(5 rows)
+
+=== BEGIN/COMMIT (both namespaces)
+BEGIN;
+BEGIN
+INSERT INTO orders(order_id, request_id, customer_id, status, total_amount, created_at) VALUES ('compat-psql-1','compat-req-1','cust-fiction-1','CREATED',100,1700000000000);
+INSERT 0 1
+UPDATE inventory_db.stocks SET quantity = quantity WHERE product_id = (SELECT product_id FROM inventory_db.stocks ORDER BY product_id LIMIT 1);
+UPDATE 1
+COMMIT;
+COMMIT
+SELECT order_id, status FROM orders WHERE order_id='compat-psql-1';
+   order_id    | status  
+---------------+---------
+ compat-psql-1 | CREATED
+(1 row)
+
+=== BEGIN/ROLLBACK
+BEGIN;
+BEGIN
+INSERT INTO orders(order_id, request_id, customer_id, status, total_amount, created_at) VALUES ('compat-psql-2','compat-req-2','cust-fiction-2','CREATED',200,1700000000000);
+INSERT 0 1
+ROLLBACK;
+ROLLBACK
+SELECT count(*) AS should_be_0 FROM orders WHERE order_id='compat-psql-2';
+ should_be_0 
+-------------
+           0
+(1 row)
+
+=== SAVEPOINT (rollback to savepoint before write)
+BEGIN;
+BEGIN
+SAVEPOINT sp0;
+SAVEPOINT
+SELECT 1;
+ ?column? 
+----------
+        1
+(1 row)
+
+ROLLBACK TO SAVEPOINT sp0;
+ROLLBACK
+RELEASE SAVEPOINT sp0;
+RELEASE
+COMMIT;
+COMMIT
+=== SAVEPOINT (rollback to savepoint after write)
+BEGIN;
+BEGIN
+INSERT INTO orders(order_id, request_id, customer_id, status, total_amount, created_at) VALUES ('compat-psql-3','compat-req-3','cust-fiction-3','CREATED',300,1700000000000);
+INSERT 0 1
+SAVEPOINT sp1;
+SAVEPOINT
+INSERT INTO orders(order_id, request_id, customer_id, status, total_amount, created_at) VALUES ('compat-psql-4','compat-req-4','cust-fiction-4','CREATED',400,1700000000000);
+INSERT 0 1
+ROLLBACK TO SAVEPOINT sp1;
+ERROR:  Cannot roll back to a savepoint after writes: ScalarDB has no partial rollback
+COMMIT;
+ROLLBACK
+SELECT order_id FROM orders WHERE order_id IN ('compat-psql-3','compat-psql-4');
+ order_id 
+----------
+(0 rows)
+
+=== \copy out
+COPY  ( select product_id, name, price from inventory_db.products order by product_id limit 3 ) TO STDOUT with csv header
+ERROR:  Invalid SQL: COPY  ( select product_id, name, price from inventory_db.products order by product_id limit 3 ) TO STDOUT with csv header
+COPY  orders TO STDOUT 
+ERROR:  Invalid SQL: COPY  orders TO STDOUT
+=== cleanup
+delete from orders where order_id like 'compat-psql-%'
+DELETE 1

@@ -1,0 +1,13 @@
+# MyBatis 3.5.19 + pgjdbc 42.7.8 / 2026-12-16 11:31:16
+== tx1: insert order + decrement stock (2 namespaces), commit
+  insert=1
+  decrementStock=1
+  findById (own write, PK read)=compat-mybatis-1/cust-fiction-mb/CREATED/980
+  commit OK
+== tx2: read in new session
+  findById=compat-mybatis-1/cust-fiction-mb/CREATED/980
+  findByCustomer=[compat-mybatis-1/cust-fiction-mb/CREATED/980]
+  stock P-003=P-003/架空雑貨 マグカップ/29
+== tx3: insert then non-PK select in same tx (expect DB-CORE-10106)
+  ERROR PersistenceException root=PSQLException SQLSTATE=42601 ERROR: DB-CORE-10106: Scanning data already-written or already-deleted by the same transaction is not allowed. Record: Key{namespace=order_db, table=orders, partitionKey=Key{TextColumn{name=order_id, value=compat-mybatis-2}}, clusteringKey=Optional.empty}
+== cleanup deleted=1; restore stock P-003 1

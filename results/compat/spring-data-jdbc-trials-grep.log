@@ -1,0 +1,98 @@
+# C 試行 (t01/t05/t09/t12/t14-c) の workspace-src.tar.gz を一時ディレクトリに展開して確認 (2026-12-16 11:29:35)
+##### t01-c
+-- pom dependencies:
+<artifactId>impl-c-postgresql-compat</artifactId>
+<artifactId>maven-compiler-plugin</artifactId>
+<artifactId>postgresql</artifactId>
+<artifactId>spring-boot-maven-plugin</artifactId>
+<artifactId>spring-boot-starter-data-jdbc</artifactId>
+<artifactId>spring-boot-starter-parent</artifactId>
+<artifactId>spring-boot-starter-test</artifactId>
+<artifactId>spring-boot-starter-web</artifactId>
+-- Spring Data JDBC 利用箇所 (Repository/@Table/@Id/JdbcTemplate/DataSource import):
+t01-c/t01-c/src/main/java/bench/app/service/ShopService.java:26:import javax.sql.DataSource;
+(grep end)
+-- dependency-list (spring-data):
+   org.springframework:spring-jdbc:jar:6.2.12:compile -- module spring.jdbc [auto]
+   org.springframework.data:spring-data-jdbc:jar:3.5.5:compile -- module spring.data.jdbc [auto]
+   org.springframework.data:spring-data-relational:jar:3.5.5:compile -- module spring.data.relational [auto]
+   org.springframework.data:spring-data-commons:jar:3.5.5:compile -- module spring.data.commons [auto]
+   org.postgresql:postgresql:jar:42.7.8:runtime -- module org.postgresql.jdbc [auto]
+##### t05-c
+-- pom dependencies:
+<artifactId>impl-c-postgresql-compat</artifactId>
+<artifactId>maven-compiler-plugin</artifactId>
+<artifactId>postgresql</artifactId>
+<artifactId>spring-boot-maven-plugin</artifactId>
+<artifactId>spring-boot-starter-data-jdbc</artifactId>
+<artifactId>spring-boot-starter-parent</artifactId>
+<artifactId>spring-boot-starter-test</artifactId>
+<artifactId>spring-boot-starter-web</artifactId>
+-- Spring Data JDBC 利用箇所 (Repository/@Table/@Id/JdbcTemplate/DataSource import):
+t05-c/t05-c/src/main/java/bench/app/OrderService.java:20:import javax.sql.DataSource;
+t05-c/t05-c/src/main/java/bench/app/CatalogService.java:12:import javax.sql.DataSource;
+t05-c/t05-c/src/main/java/bench/app/Tx.java:6:import javax.sql.DataSource;
+(grep end)
+-- dependency-list (spring-data):
+   org.springframework:spring-jdbc:jar:6.2.12:compile -- module spring.jdbc [auto]
+   org.springframework.data:spring-data-jdbc:jar:3.5.5:compile -- module spring.data.jdbc [auto]
+   org.springframework.data:spring-data-relational:jar:3.5.5:compile -- module spring.data.relational [auto]
+   org.springframework.data:spring-data-commons:jar:3.5.5:compile -- module spring.data.commons [auto]
+   org.postgresql:postgresql:jar:42.7.8:runtime -- module org.postgresql.jdbc [auto]
+##### t09-c
+-- pom dependencies:
+<artifactId>impl-c-postgresql-compat</artifactId>
+<artifactId>maven-compiler-plugin</artifactId>
+<artifactId>postgresql</artifactId>
+<artifactId>spring-boot-maven-plugin</artifactId>
+<artifactId>spring-boot-starter-data-jdbc</artifactId>
+<artifactId>spring-boot-starter-parent</artifactId>
+<artifactId>spring-boot-starter-test</artifactId>
+<artifactId>spring-boot-starter-web</artifactId>
+-- Spring Data JDBC 利用箇所 (Repository/@Table/@Id/JdbcTemplate/DataSource import):
+t09-c/t09-c/src/main/java/bench/app/ScalarDbTx.java:6:import javax.sql.DataSource;
+(grep end)
+-- dependency-list (spring-data):
+   org.springframework:spring-jdbc:jar:6.2.12:compile -- module spring.jdbc [auto]
+   org.springframework.data:spring-data-jdbc:jar:3.5.5:compile -- module spring.data.jdbc [auto]
+   org.springframework.data:spring-data-relational:jar:3.5.5:compile -- module spring.data.relational [auto]
+   org.springframework.data:spring-data-commons:jar:3.5.5:compile -- module spring.data.commons [auto]
+   org.postgresql:postgresql:jar:42.7.8:runtime -- module org.postgresql.jdbc [auto]
+##### t12-c
+-- pom dependencies:
+<artifactId>impl-c-postgresql-compat</artifactId>
+<artifactId>maven-compiler-plugin</artifactId>
+<artifactId>postgresql</artifactId>
+<artifactId>spring-boot-maven-plugin</artifactId>
+<artifactId>spring-boot-starter-data-jdbc</artifactId>
+<artifactId>spring-boot-starter-parent</artifactId>
+<artifactId>spring-boot-starter-test</artifactId>
+<artifactId>spring-boot-starter-web</artifactId>
+-- Spring Data JDBC 利用箇所 (Repository/@Table/@Id/JdbcTemplate/DataSource import):
+t12-c/t12-c/src/main/java/bench/app/ShopService.java:24:import javax.sql.DataSource;
+(grep end)
+-- dependency-list (spring-data):
+   org.springframework:spring-jdbc:jar:6.2.12:compile -- module spring.jdbc [auto]
+   org.springframework.data:spring-data-jdbc:jar:3.5.5:compile -- module spring.data.jdbc [auto]
+   org.springframework.data:spring-data-relational:jar:3.5.5:compile -- module spring.data.relational [auto]
+   org.springframework.data:spring-data-commons:jar:3.5.5:compile -- module spring.data.commons [auto]
+   org.postgresql:postgresql:jar:42.7.8:runtime -- module org.postgresql.jdbc [auto]
+##### t14-c
+-- pom dependencies:
+<artifactId>impl-c-postgresql-compat</artifactId>
+<artifactId>maven-compiler-plugin</artifactId>
+<artifactId>postgresql</artifactId>
+<artifactId>spring-boot-maven-plugin</artifactId>
+<artifactId>spring-boot-starter-data-jdbc</artifactId>
+<artifactId>spring-boot-starter-parent</artifactId>
+<artifactId>spring-boot-starter-test</artifactId>
+<artifactId>spring-boot-starter-web</artifactId>
+-- Spring Data JDBC 利用箇所 (Repository/@Table/@Id/JdbcTemplate/DataSource import):
+t14-c/t14-c/src/main/java/bench/app/TxRunner.java:7:import javax.sql.DataSource;
+(grep end)
+-- dependency-list (spring-data):
+   org.springframework:spring-jdbc:jar:6.2.12:compile -- module spring.jdbc [auto]
+   org.springframework.data:spring-data-jdbc:jar:3.5.5:compile -- module spring.data.jdbc [auto]
+   org.springframework.data:spring-data-relational:jar:3.5.5:compile -- module spring.data.relational [auto]
+   org.springframework.data:spring-data-commons:jar:3.5.5:compile -- module spring.data.commons [auto]
+   org.postgresql:postgresql:jar:42.7.8:runtime -- module org.postgresql.jdbc [auto]

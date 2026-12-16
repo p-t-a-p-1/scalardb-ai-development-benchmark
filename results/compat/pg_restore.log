@@ -1,0 +1,61 @@
+# restore attempt / 2026-12-16 11:33:39
+=== psql -f vanilla-plain.sql (COPY 形式)
+SET
+SET
+psql:/dump/vanilla-plain.sql:12: ERROR:  unrecognized configuration parameter "idle_in_transaction_session_timeout"
+psql:/dump/vanilla-plain.sql:13: ERROR:  unrecognized configuration parameter "transaction_timeout"
+SET
+SET
+ set_config 
+------------
+ 
+(1 row)
+
+psql:/dump/vanilla-plain.sql:17: ERROR:  unrecognized configuration parameter "check_function_bodies"
+psql:/dump/vanilla-plain.sql:18: ERROR:  unrecognized configuration parameter "xmloption"
+SET
+psql:/dump/vanilla-plain.sql:20: ERROR:  unrecognized configuration parameter "row_security"
+psql:/dump/vanilla-plain.sql:22: ERROR:  unrecognized configuration parameter "default_tablespace"
+psql:/dump/vanilla-plain.sql:24: ERROR:  unrecognized configuration parameter "default_table_access_method"
+psql:/dump/vanilla-plain.sql:34: ERROR:  CREATE TABLE needs a PRIMARY KEY or WITH (partition_key = '...'): CREATE TABLE public.fiction_items (item_id text NOT NULL, name text, qty integer)
+psql:/dump/vanilla-plain.sql:37: ERROR:  Unsupported ALTER TABLE (ScalarDB supports ADD COLUMN and RENAME COLUMN): ALTER TABLE public.fiction_items OWNER TO postgres
+psql:/dump/vanilla-plain.sql:43: ERROR:  Invalid SQL: COPY public.fiction_items (item_id, name, qty) FROM stdin
+psql:/dump/vanilla-plain.sql:54: ERROR:  Unsupported ALTER TABLE (ScalarDB supports ADD COLUMN and RENAME COLUMN): ALTER TABLE public.fiction_items ADD CONSTRAINT fiction_items_pkey PRIMARY KEY (item_id)
+exit=0
+ERROR:  relation "fiction_items" does not exist
+NOTICE:  Table metadata is cached for 60 s: this change takes effect for statements only after that
+DROP TABLE
+=== psql -f vanilla-plain-inserts.sql (--inserts 形式)
+SET
+SET
+psql:/dump/vanilla-plain-inserts.sql:12: ERROR:  unrecognized configuration parameter "idle_in_transaction_session_timeout"
+psql:/dump/vanilla-plain-inserts.sql:13: ERROR:  unrecognized configuration parameter "transaction_timeout"
+SET
+SET
+ set_config 
+------------
+ 
+(1 row)
+
+psql:/dump/vanilla-plain-inserts.sql:17: ERROR:  unrecognized configuration parameter "check_function_bodies"
+psql:/dump/vanilla-plain-inserts.sql:18: ERROR:  unrecognized configuration parameter "xmloption"
+SET
+psql:/dump/vanilla-plain-inserts.sql:20: ERROR:  unrecognized configuration parameter "row_security"
+psql:/dump/vanilla-plain-inserts.sql:22: ERROR:  unrecognized configuration parameter "default_tablespace"
+psql:/dump/vanilla-plain-inserts.sql:24: ERROR:  unrecognized configuration parameter "default_table_access_method"
+psql:/dump/vanilla-plain-inserts.sql:34: ERROR:  CREATE TABLE needs a PRIMARY KEY or WITH (partition_key = '...'): CREATE TABLE public.fiction_items (item_id text NOT NULL, name text, qty integer)
+psql:/dump/vanilla-plain-inserts.sql:37: ERROR:  Unsupported ALTER TABLE (ScalarDB supports ADD COLUMN and RENAME COLUMN): ALTER TABLE public.fiction_items OWNER TO postgres
+psql:/dump/vanilla-plain-inserts.sql:43: ERROR:  relation "public.fiction_items" does not exist
+psql:/dump/vanilla-plain-inserts.sql:44: ERROR:  relation "public.fiction_items" does not exist
+psql:/dump/vanilla-plain-inserts.sql:52: ERROR:  Unsupported ALTER TABLE (ScalarDB supports ADD COLUMN and RENAME COLUMN): ALTER TABLE public.fiction_items ADD CONSTRAINT fiction_items_pkey PRIMARY KEY (item_id)
+exit=0
+ERROR:  relation "fiction_items" does not exist
+DROP TABLE
+NOTICE:  Table metadata is cached for 60 s: this change takes effect for statements only after that
+=== pg_restore -d (custom 形式)
+pg_restore: error: query failed: ERROR:  Unsupported function: pg_catalog.pg_is_in_recovery()
+pg_restore: detail: Query was: SELECT pg_catalog.pg_is_in_recovery()
+exit=1
+ERROR:  relation "fiction_items" does not exist
+NOTICE:  Table metadata is cached for 60 s: this change takes effect for statements only after that
+DROP TABLE
