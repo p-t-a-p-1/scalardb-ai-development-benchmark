@@ -339,4 +339,4 @@ Cluster のコンテナには 2GB の上限を付けています。Docker Deskto
 
 ## ライセンス
 
-このリポジトリにはまだライセンスファイルがありません。ScalarDB Cluster のイメージと試用ライセンスは Scalar 社の利用条件に従います。データはすべて架空です。
+このリポジトリのコードと文書は MIT License で公開しています（[LICENSE](LICENSE)）。ScalarDB Cluster のイメージと試用ライセンスは Scalar 社の利用条件に従います。データはすべて架空です。
