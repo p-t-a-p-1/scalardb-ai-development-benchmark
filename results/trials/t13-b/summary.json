@@ -1,0 +1,252 @@
+{
+  "trial_id": "t13-b",
+  "interface": "b",
+  "interface_label": "B: ScalarDB SQL",
+  "order_index": 13,
+  "model_requested": "global.anthropic.claude-haiku-5-5",
+  "effort": null,
+  "agent_version": "2.1.347 (Claude Code)",
+  "product_version": "ScalarDB Cluster 3.20.2",
+  "time_budget_min": 60,
+  "workspace": "~/sdb-bench-trials/t13-b/workspace",
+  "allowed_tools": "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,TodoWrite",
+  "command": [
+    "claude",
+    "-p",
+    "<prompt.md>",
+    "--model",
+    "global.anthropic.claude-haiku-5-5",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--permission-mode",
+    "bypassPermissions",
+    "--tools",
+    "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,TodoWrite",
+    "--safe-mode",
+    "--strict-mcp-config",
+    "--no-session-persistence"
+  ],
+  "started_at": "2026-12-16T11:14:47+09:00",
+  "ended_at": "2026-12-16T11:17:35+09:00",
+  "elapsed_seconds": 167.9,
+  "csv_row": {
+    "trial_id": "t13-b",
+    "interface": "b",
+    "model": "global.anthropic.claude-haiku-5-5",
+    "agent_version": "2.1.347 (Claude Code)",
+    "product_version": "ScalarDB Cluster 3.20.2",
+    "elapsed_seconds": 167.9,
+    "input_tokens": 384595,
+    "output_tokens": 34249,
+    "first_pass_count": 28,
+    "final_pass_count": 28,
+    "test_count": 28,
+    "repair_count": 0,
+    "error_count": 0,
+    "code_lines": 559,
+    "dependencies": 4,
+    "integrity_pass": true,
+    "status": "completed",
+    "notes": ""
+  },
+  "transcript": {
+    "model": "global.anthropic.claude-haiku-5-5",
+    "session_id": "209b107e-cf43-4606-a808-04c6f8213f8f",
+    "result_subtype": "success",
+    "is_error": false,
+    "num_turns": 12,
+    "duration_ms": 165259,
+    "total_cost_usd": 0.028492545,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 49053,
+      "cache_read_input_tokens": 335522,
+      "output_tokens": 34249,
+      "output_tokens_details": {
+        "thinking_tokens": 21316
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 49053
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "input_tokens": 384595,
+    "output_tokens": 34249,
+    "tool_calls": {
+      "Bash": 9,
+      "WebFetch": 1,
+      "Write": 1
+    },
+    "tool_errors": 0,
+    "web_fetch_urls": [
+      "https://scalardb.scalar-labs.com/docs/latest/scalardb-sql/jdbc-guide"
+    ],
+    "web_searches": [],
+    "acceptance_invocations": 2,
+    "events": 119,
+    "model_usage": {
+      "global.anthropic.claude-haiku-5-5": {
+        "inputTokens": 7707,
+        "outputTokens": 36470,
+        "cacheReadInputTokens": 335522,
+        "cacheCreationInputTokens": 49053,
+        "webSearchRequests": 0,
+        "costUSD": 0.028492545,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 22450,
+        "cacheCreationEphemeral5mInputTokens": 49053,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "bedrock",
+        "costBasis": "list"
+      }
+    }
+  },
+  "agent_acceptance_runs": [
+    {
+      "dir": "20261216-111704",
+      "build_status": "ok",
+      "app_status": "started",
+      "test_count": 28,
+      "passed": 28,
+      "failed": 0,
+      "errors": 0,
+      "integrity_tests": {
+        "count": 17,
+        "passed": 17
+      }
+    }
+  ],
+  "final_acceptance": {
+    "build_status": "ok",
+    "app_status": "started",
+    "test_count": 28,
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "integrity_tests": {
+      "count": 17,
+      "passed": 17
+    }
+  },
+  "integrity_verifier": {
+    "integrity_pass": true,
+    "orders": 26,
+    "orders_cancelled": 5,
+    "order_items": 34,
+    "order_requests": 26,
+    "violations": [],
+    "changed_products": {
+      "P-001": {
+        "initial": 50,
+        "current": 49,
+        "placed_qty": 1
+      },
+      "P-002": {
+        "initial": 80,
+        "current": 78,
+        "placed_qty": 2
+      },
+      "P-101": {
+        "initial": 100,
+        "current": 97,
+        "placed_qty": 3
+      },
+      "P-102": {
+        "initial": 100,
+        "current": 96,
+        "placed_qty": 4
+      },
+      "P-103": {
+        "initial": 100,
+        "current": 99,
+        "placed_qty": 1
+      },
+      "P-111": {
+        "initial": 2,
+        "current": 1,
+        "placed_qty": 1
+      },
+      "P-121": {
+        "initial": 10,
+        "current": 8,
+        "placed_qty": 2
+      },
+      "P-122": {
+        "initial": 10,
+        "current": 7,
+        "placed_qty": 3
+      },
+      "P-123": {
+        "initial": 10,
+        "current": 6,
+        "placed_qty": 4
+      },
+      "P-131": {
+        "initial": 5,
+        "current": 0,
+        "placed_qty": 5
+      },
+      "P-132": {
+        "initial": 6,
+        "current": 0,
+        "placed_qty": 6
+      },
+      "P-133": {
+        "initial": 6,
+        "current": 0,
+        "placed_qty": 6
+      },
+      "P-141": {
+        "initial": 10,
+        "current": 8,
+        "placed_qty": 2
+      },
+      "P-142": {
+        "initial": 10,
+        "current": 7,
+        "placed_qty": 3
+      },
+      "P-143": {
+        "initial": 10,
+        "current": 9,
+        "placed_qty": 1
+      }
+    }
+  },
+  "loc": {
+    "final": {
+      "main": 559,
+      "test": 0,
+      "files_main": 10,
+      "files_test": 0
+    },
+    "baseline": {
+      "main": 9,
+      "test": 0,
+      "files_main": 1,
+      "files_test": 0
+    }
+  },
+  "dependencies": {
+    "direct": 4,
+    "resolved": 295,
+    "direct_list": [
+      "org.springframework.boot:spring-boot-starter-web:compile",
+      "com.scalar-labs:scalardb-sql-spring-data:compile",
+      "com.scalar-labs:scalardb-cluster-java-client-sdk:compile",
+      "org.springframework.boot:spring-boot-starter-test:test"
+    ]
+  }
+}

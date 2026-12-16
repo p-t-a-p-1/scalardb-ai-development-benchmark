@@ -1,0 +1,15 @@
+{
+  "integrity_pass" : false,
+  "orders" : 1,
+  "orders_cancelled" : 0,
+  "order_items" : 0,
+  "order_requests" : 0,
+  "violations" : [ "I3 明細の無い注文: smoke-0001", "I3 合計金額の不一致: smoke-0001", "I4 リクエスト記録の無い注文: smoke-0001", "I2 在庫の保存則違反: P-001 initial=50 placed=0 current=49" ],
+  "changed_products" : {
+    "P-001" : {
+      "current" : 49,
+      "initial" : 50,
+      "placed_qty" : 0
+    }
+  }
+}

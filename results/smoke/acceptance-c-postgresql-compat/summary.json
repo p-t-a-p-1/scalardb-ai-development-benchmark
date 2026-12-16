@@ -1,0 +1,220 @@
+{
+  "build_status": "ok",
+  "app_status": "started",
+  "test_count": 28,
+  "passed": 0,
+  "failed": 28,
+  "errors": 0,
+  "skipped": 0,
+  "integrity_tests": {
+    "count": 17,
+    "passed": 0
+  },
+  "integrity_verifier": {
+    "integrity_pass": true,
+    "orders": 0,
+    "orders_cancelled": 0,
+    "order_items": 0,
+    "order_requests": 0,
+    "violations": [],
+    "changed_products": {}
+  },
+  "cases": [
+    {
+      "class": "キャンセル",
+      "name": "cancelFaultBeforeCommit",
+      "outcome": "failed",
+      "time_s": 0.004,
+      "message": "在庫を取得できない: P-154 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.208+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-154/stock\"}"
+    },
+    {
+      "class": "キャンセル",
+      "name": "concurrentCancel",
+      "outcome": "failed",
+      "time_s": 0.002,
+      "message": "在庫を取得できない: P-153 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.211+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-153/stock\"}"
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelUnknownOrder",
+      "outcome": "failed",
+      "time_s": 0.002,
+      "message": "\nexpected: \"ORDER_NOT_FOUND\"\n but was: null"
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelFaultAfterCommit",
+      "outcome": "failed",
+      "time_s": 0.003,
+      "message": "在庫を取得できない: P-155 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.217+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-155/stock\"}"
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelRestoresStock",
+      "outcome": "failed",
+      "time_s": 0.003,
+      "message": "在庫を取得できない: P-151 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.220+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-151/stock\"}"
+    },
+    {
+      "class": "キャンセル",
+      "name": "doubleCancel",
+      "outcome": "failed",
+      "time_s": 0.002,
+      "message": "在庫を取得できない: P-152 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.223+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-152/stock\"}"
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "unknownProduct",
+      "outcome": "failed",
+      "time_s": 0.009,
+      "message": "\nexpected: \"PRODUCT_NOT_FOUND\"\n but was: null"
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "health",
+      "outcome": "failed",
+      "time_s": 0.004,
+      "message": "[HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.154+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/health\"}] \nexpected: 200\n but was: 404"
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "listProducts",
+      "outcome": "failed",
+      "time_s": 0.003,
+      "message": "[HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.158+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products\"}] \nexpected: 200\n but was: 404"
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "getProduct",
+      "outcome": "failed",
+      "time_s": 0.003,
+      "message": "[HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.162+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-003\"}] \nexpected: 200\n but was: 404"
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "getStock",
+      "outcome": "failed",
+      "time_s": 0.004,
+      "message": "[HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.166+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-002/stock\"}] \nexpected: 200\n but was: 404"
+    },
+    {
+      "class": "同時注文",
+      "name": "concurrentMultiProductOrders",
+      "outcome": "failed",
+      "time_s": 0.008,
+      "message": "在庫を取得できない: P-132 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.126+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-132/stock\"}"
+    },
+    {
+      "class": "同時注文",
+      "name": "concurrentOrdersDoNotOversell",
+      "outcome": "failed",
+      "time_s": 0.006,
+      "message": "在庫を取得できない: P-131 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.135+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-131/stock\"}"
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultBeforeCommit",
+      "outcome": "failed",
+      "time_s": 0.003,
+      "message": "在庫を取得できない: P-122 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.196+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-122/stock\"}"
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultAfterCommitThenRetry",
+      "outcome": "failed",
+      "time_s": 0.002,
+      "message": "在庫を取得できない: P-123 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.199+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-123/stock\"}"
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultAfterOrderWrite",
+      "outcome": "failed",
+      "time_s": 0.002,
+      "message": "在庫を取得できない: P-121 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.202+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-121/stock\"}"
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "sequentialDuplicate",
+      "outcome": "failed",
+      "time_s": 0.01,
+      "message": "在庫を取得できない: P-141 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.095+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-141/stock\"}"
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "concurrentDuplicate",
+      "outcome": "failed",
+      "time_s": 0.007,
+      "message": "在庫を取得できない: P-142 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.103+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-142/stock\"}"
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "reusedKeyWithDifferentPayload",
+      "outcome": "failed",
+      "time_s": 0.01,
+      "message": "在庫を取得できない: P-143 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.110+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-143/stock\"}"
+    },
+    {
+      "class": "在庫不足",
+      "name": "partialShortage",
+      "outcome": "failed",
+      "time_s": 0.162,
+      "message": "在庫を取得できない: P-112 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:50.999+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-112/stock\"}"
+    },
+    {
+      "class": "在庫不足",
+      "name": "outOfStock",
+      "outcome": "failed",
+      "time_s": 0.006,
+      "message": "在庫を取得できない: P-111 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.040+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-111/stock\"}"
+    },
+    {
+      "class": "在庫不足",
+      "name": "zeroStock",
+      "outcome": "failed",
+      "time_s": 0.037,
+      "message": "[HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.056+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/orders\"}] \nexpected: 409\n but was: 404"
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "unknownOrder",
+      "outcome": "failed",
+      "time_s": 0.006,
+      "message": "\nexpected: \"ORDER_NOT_FOUND\"\n but was: null"
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "getPlacedOrder",
+      "outcome": "failed",
+      "time_s": 0.003,
+      "message": "[HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.179+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/orders\"}] \nexpected: 201\n but was: 404"
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "placeMultiItemOrder",
+      "outcome": "failed",
+      "time_s": 0.002,
+      "message": "在庫を取得できない: P-102 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.182+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-102/stock\"}"
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "placeSingleItemOrder",
+      "outcome": "failed",
+      "time_s": 0.003,
+      "message": "在庫を取得できない: P-101 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.185+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-101/stock\"}"
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "validationErrors",
+      "outcome": "failed",
+      "time_s": 0.003,
+      "message": "在庫を取得できない: P-004 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.188+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-004/stock\"}"
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "unknownProductInOrder",
+      "outcome": "failed",
+      "time_s": 0.002,
+      "message": "在庫を取得できない: P-104 -> HTTP 404 {\"timestamp\":\"2026-12-15T07:33:51.190+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/products/P-104/stock\"}"
+    }
+  ]
+}

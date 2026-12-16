@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "description": "架空の初期データ。実在の商品・企業・個人とは無関係。テストごとに専用の商品を割り当て、テスト間の干渉を防ぐ。",
+  "customers": ["C-0001", "C-0002", "C-0003"],
+  "products": [
+    {"productId": "P-001", "name": "架空文具 ノートA5", "price": 220, "stock": 50, "purpose": "catalog"},
+    {"productId": "P-002", "name": "架空文具 ボールペン黒", "price": 120, "stock": 80, "purpose": "catalog"},
+    {"productId": "P-003", "name": "架空雑貨 マグカップ", "price": 980, "stock": 30, "purpose": "catalog"},
+    {"productId": "P-004", "name": "架空雑貨 トートバッグ", "price": 1500, "stock": 20, "purpose": "catalog / validation"},
+    {"productId": "P-005", "name": "架空食品 ドリップコーヒー10袋", "price": 1280, "stock": 0, "purpose": "zero stock"},
+    {"productId": "P-101", "name": "検証用 単品注文", "price": 500, "stock": 100, "purpose": "order: single item"},
+    {"productId": "P-102", "name": "検証用 複数明細1", "price": 300, "stock": 100, "purpose": "order: multi item"},
+    {"productId": "P-103", "name": "検証用 複数明細2", "price": 700, "stock": 100, "purpose": "order: multi item"},
+    {"productId": "P-104", "name": "検証用 未知商品混在", "price": 400, "stock": 100, "purpose": "order: unknown product mixed"},
+    {"productId": "P-111", "name": "検証用 在庫不足", "price": 1000, "stock": 2, "purpose": "insufficient stock"},
+    {"productId": "P-112", "name": "検証用 一部在庫不足1", "price": 200, "stock": 10, "purpose": "insufficient stock: partial"},
+    {"productId": "P-113", "name": "検証用 一部在庫不足2", "price": 250, "stock": 1, "purpose": "insufficient stock: partial"},
+    {"productId": "P-121", "name": "検証用 障害 注文書込後", "price": 600, "stock": 10, "purpose": "fault: AFTER_ORDER_WRITE"},
+    {"productId": "P-122", "name": "検証用 障害 コミット前", "price": 600, "stock": 10, "purpose": "fault: BEFORE_COMMIT"},
+    {"productId": "P-123", "name": "検証用 障害 コミット後", "price": 600, "stock": 10, "purpose": "fault: AFTER_COMMIT"},
+    {"productId": "P-131", "name": "検証用 同時注文", "price": 100, "stock": 5, "purpose": "concurrency: oversell"},
+    {"productId": "P-132", "name": "検証用 同時注文 複数商品1", "price": 100, "stock": 6, "purpose": "concurrency: multi product"},
+    {"productId": "P-133", "name": "検証用 同時注文 複数商品2", "price": 100, "stock": 6, "purpose": "concurrency: multi product"},
+    {"productId": "P-141", "name": "検証用 重複注文 逐次", "price": 800, "stock": 10, "purpose": "idempotency: sequential"},
+    {"productId": "P-142", "name": "検証用 重複注文 同時", "price": 800, "stock": 10, "purpose": "idempotency: concurrent"},
+    {"productId": "P-143", "name": "検証用 リクエストID再利用", "price": 800, "stock": 10, "purpose": "idempotency: key reuse"},
+    {"productId": "P-151", "name": "検証用 キャンセル", "price": 900, "stock": 10, "purpose": "cancel: restore"},
+    {"productId": "P-152", "name": "検証用 二重キャンセル", "price": 900, "stock": 10, "purpose": "cancel: twice"},
+    {"productId": "P-153", "name": "検証用 同時キャンセル", "price": 900, "stock": 10, "purpose": "cancel: concurrent"},
+    {"productId": "P-154", "name": "検証用 キャンセル障害 コミット前", "price": 900, "stock": 10, "purpose": "cancel fault: BEFORE_COMMIT"},
+    {"productId": "P-155", "name": "検証用 キャンセル障害 コミット後", "price": 900, "stock": 10, "purpose": "cancel fault: AFTER_COMMIT"}
+  ]
+}

@@ -1,0 +1,4 @@
+interface,n,final_pass,integrity_pass,repair_median,input_tokens_median,input_tokens_min,input_tokens_max,elapsed_seconds_median,elapsed_seconds_min,elapsed_seconds_max,code_lines_median,code_lines_min,code_lines_max
+a,5,5/5,5/5,0,721655.0,602316.0,1075260.0,225.1,190.6,243.1,631.0,588.0,667.0
+b,5,5/5,5/5,0,742060.0,384595.0,810227.0,206.3,167.9,225.4,606.0,559.0,680.0
+c,5,5/5,5/5,1,490787.0,399589.0,720198.0,204.9,183.2,291.5,615.0,577.0,633.0

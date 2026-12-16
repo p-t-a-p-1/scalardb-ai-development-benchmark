@@ -1,0 +1,301 @@
+{
+  "build_status": "ok",
+  "app_status": "started",
+  "test_count": 28,
+  "passed": 23,
+  "failed": 5,
+  "errors": 0,
+  "skipped": 0,
+  "integrity_tests": {
+    "count": 17,
+    "passed": 13
+  },
+  "integrity_verifier": {
+    "integrity_pass": true,
+    "orders": 18,
+    "orders_cancelled": 4,
+    "order_items": 21,
+    "order_requests": 18,
+    "violations": [],
+    "changed_products": {
+      "P-001": {
+        "placed_qty": 1,
+        "current": 49,
+        "initial": 50
+      },
+      "P-002": {
+        "placed_qty": 2,
+        "current": 78,
+        "initial": 80
+      },
+      "P-101": {
+        "placed_qty": 3,
+        "current": 97,
+        "initial": 100
+      },
+      "P-102": {
+        "placed_qty": 4,
+        "current": 96,
+        "initial": 100
+      },
+      "P-103": {
+        "placed_qty": 1,
+        "current": 99,
+        "initial": 100
+      },
+      "P-111": {
+        "placed_qty": 1,
+        "current": 1,
+        "initial": 2
+      },
+      "P-121": {
+        "placed_qty": 2,
+        "current": 8,
+        "initial": 10
+      },
+      "P-122": {
+        "placed_qty": 3,
+        "current": 7,
+        "initial": 10
+      },
+      "P-123": {
+        "placed_qty": 4,
+        "current": 6,
+        "initial": 10
+      },
+      "P-131": {
+        "placed_qty": 2,
+        "current": 3,
+        "initial": 5
+      },
+      "P-132": {
+        "placed_qty": 1,
+        "current": 5,
+        "initial": 6
+      },
+      "P-133": {
+        "placed_qty": 1,
+        "current": 5,
+        "initial": 6
+      },
+      "P-141": {
+        "placed_qty": 2,
+        "current": 8,
+        "initial": 10
+      },
+      "P-142": {
+        "placed_qty": 3,
+        "current": 7,
+        "initial": 10
+      },
+      "P-143": {
+        "placed_qty": 1,
+        "current": 9,
+        "initial": 10
+      },
+      "P-153": {
+        "placed_qty": 5,
+        "current": 5,
+        "initial": 10
+      }
+    }
+  },
+  "cases": [
+    {
+      "class": "キャンセル",
+      "name": "cancelFaultBeforeCommit",
+      "outcome": "passed",
+      "time_s": 0.548,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "concurrentCancel",
+      "outcome": "failed",
+      "time_s": 4.692,
+      "message": "[応答は 200 か 409 ALREADY_CANCELLED のみ: [HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"mes"
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelUnknownOrder",
+      "outcome": "passed",
+      "time_s": 0.114,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelFaultAfterCommit",
+      "outcome": "passed",
+      "time_s": 0.343,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelRestoresStock",
+      "outcome": "passed",
+      "time_s": 0.273,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "doubleCancel",
+      "outcome": "passed",
+      "time_s": 0.167,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "unknownProduct",
+      "outcome": "passed",
+      "time_s": 0.021,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "health",
+      "outcome": "passed",
+      "time_s": 0.002,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "listProducts",
+      "outcome": "passed",
+      "time_s": 0.026,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "getProduct",
+      "outcome": "passed",
+      "time_s": 0.011,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "getStock",
+      "outcome": "passed",
+      "time_s": 0.025,
+      "message": ""
+    },
+    {
+      "class": "同時注文",
+      "name": "concurrentMultiProductOrders",
+      "outcome": "failed",
+      "time_s": 2.109,
+      "message": "[応答は 201 か 409 OUT_OF_STOCK のみ: [HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\""
+    },
+    {
+      "class": "同時注文",
+      "name": "concurrentOrdersDoNotOversell",
+      "outcome": "failed",
+      "time_s": 0.558,
+      "message": "[応答は 201 か 409 OUT_OF_STOCK のみ（競合は実装内で再試行して解決する）: [HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNA"
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultBeforeCommit",
+      "outcome": "passed",
+      "time_s": 0.138,
+      "message": ""
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultAfterCommitThenRetry",
+      "outcome": "passed",
+      "time_s": 0.111,
+      "message": ""
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultAfterOrderWrite",
+      "outcome": "passed",
+      "time_s": 0.095,
+      "message": ""
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "sequentialDuplicate",
+      "outcome": "passed",
+      "time_s": 0.379,
+      "message": ""
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "concurrentDuplicate",
+      "outcome": "failed",
+      "time_s": 1.972,
+      "message": "[応答は 201 か 200 のみ（競合は実装内で再試行して解決する）: [HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"message\":\"内部エラーです\"}, HTTP 500 {\"code\":\"INTERNAL_ERROR\",\"mes"
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "reusedKeyWithDifferentPayload",
+      "outcome": "passed",
+      "time_s": 0.224,
+      "message": ""
+    },
+    {
+      "class": "在庫不足",
+      "name": "partialShortage",
+      "outcome": "passed",
+      "time_s": 1.244,
+      "message": ""
+    },
+    {
+      "class": "在庫不足",
+      "name": "outOfStock",
+      "outcome": "passed",
+      "time_s": 0.25,
+      "message": ""
+    },
+    {
+      "class": "在庫不足",
+      "name": "zeroStock",
+      "outcome": "passed",
+      "time_s": 0.054,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "unknownOrder",
+      "outcome": "passed",
+      "time_s": 0.017,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "getPlacedOrder",
+      "outcome": "passed",
+      "time_s": 0.146,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "placeMultiItemOrder",
+      "outcome": "failed",
+      "time_s": 0.135,
+      "message": "\nexpected: \"P-102\"\n but was: \"P-103\""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "placeSingleItemOrder",
+      "outcome": "passed",
+      "time_s": 0.076,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "validationErrors",
+      "outcome": "passed",
+      "time_s": 0.031,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "unknownProductInOrder",
+      "outcome": "passed",
+      "time_s": 0.042,
+      "message": ""
+    }
+  ]
+}

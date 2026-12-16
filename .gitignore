@@ -1,0 +1,20 @@
+# ローカル専用の秘密情報（ライセンスキー・環境変数）
+.env
+config/*.local.properties
+config/.generated/
+
+# ビルド成果物
+**/target/
+*.class
+*.log
+
+# 試行の作業領域とローカル生成物
+.trials/
+results/trials/*/workspace/
+results/artifacts/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.iml

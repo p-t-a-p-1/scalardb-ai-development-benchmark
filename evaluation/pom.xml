@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    共通受け入れテストと評価ツール。
+    - src/test: REST API 契約（contract/）に対するHTTPレベルのブラックボックステスト。3方式で同一。
+    - src/main: 初期データ投入（SeedLoader）と整合性検証（IntegrityVerifier）。
+      どちらも ScalarDB Cluster の Transaction API でDBを直接読み書きし、実装のAPIを経由しない。
+  -->
+  <groupId>bench</groupId>
+  <artifactId>acceptance-tests</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <scalardb.version>3.20.2</scalardb.version>
+    <junit.version>5.12.2</junit.version>
+    <assertj.version>3.27.6</assertj.version>
+    <jackson.version>2.22.4</jackson.version>
+    <bench.baseUrl>http://localhost:18080</bench.baseUrl>
+    <bench.seed>${project.basedir}/../datasets/seed.json</bench.seed>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.scalar-labs</groupId>
+      <artifactId>scalardb-cluster-java-client-sdk</artifactId>
+      <version>${scalardb.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <version>2.0.16</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
+        <configuration>
+          <systemPropertyVariables>
+            <bench.baseUrl>${bench.baseUrl}</bench.baseUrl>
+            <bench.seed>${bench.seed}</bench.seed>
+          </systemPropertyVariables>
+          <!-- テストクラスは逐次実行（同時実行テストはテスト内部で並列化する） -->
+          <trimStackTrace>true</trimStackTrace>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.8.1</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

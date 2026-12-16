@@ -1,0 +1,196 @@
+openapi: 3.0.3
+info:
+  title: ScalarDB AI Development Benchmark - EC backend
+  version: 1.0.0
+  description: |
+    3方式（A: Transaction API / B: ScalarDB SQL / C: PostgreSQL互換）で共通のREST API契約。
+    業務ルールの詳細は api-contract.md を正とする。
+servers:
+  - url: http://localhost:18080
+paths:
+  /health:
+    get:
+      responses:
+        "200":
+          description: 稼働中
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, enum: [UP]}
+  /products:
+    get:
+      summary: 商品一覧（productId 昇順）
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/Product"}
+  /products/{productId}:
+    get:
+      parameters: [{$ref: "#/components/parameters/ProductId"}]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Product"}
+        "404": {$ref: "#/components/responses/Error"}
+  /products/{productId}/stock:
+    get:
+      parameters: [{$ref: "#/components/parameters/ProductId"}]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Stock"}
+        "404": {$ref: "#/components/responses/Error"}
+  /orders:
+    post:
+      summary: 注文登録（注文作成と在庫減算を原子的に行う。requestId で冪等）
+      parameters: [{$ref: "#/components/parameters/Fault"}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/PlaceOrderRequest"}
+      responses:
+        "201":
+          description: 新規作成
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Order"}
+        "200":
+          description: 同じ requestId・同じ内容の再送。既存の注文を返す
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Order"}
+        "400": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "409": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
+        "503": {$ref: "#/components/responses/Error"}
+  /orders/{orderId}:
+    get:
+      parameters: [{$ref: "#/components/parameters/OrderId"}]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Order"}
+        "404": {$ref: "#/components/responses/Error"}
+  /orders/{orderId}/cancel:
+    post:
+      summary: キャンセル（注文の状態変更と在庫復元を原子的に行う）
+      parameters:
+        - {$ref: "#/components/parameters/OrderId"}
+        - {$ref: "#/components/parameters/Fault"}
+      responses:
+        "200":
+          description: キャンセル済みの注文
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Order"}
+        "404": {$ref: "#/components/responses/Error"}
+        "409": {$ref: "#/components/responses/Error"}
+        "500": {$ref: "#/components/responses/Error"}
+        "503": {$ref: "#/components/responses/Error"}
+components:
+  parameters:
+    ProductId:
+      name: productId
+      in: path
+      required: true
+      schema: {type: string}
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: {type: string}
+    Fault:
+      name: X-Bench-Fault
+      in: header
+      required: false
+      description: 障害注入（BENCH_FAULT_INJECTION_ENABLED=true のときのみ有効）
+      schema:
+        type: string
+        enum: [AFTER_ORDER_WRITE, BEFORE_COMMIT, AFTER_COMMIT]
+  responses:
+    Error:
+      description: エラー
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+  schemas:
+    Product:
+      type: object
+      required: [productId, name, price]
+      properties:
+        productId: {type: string}
+        name: {type: string}
+        price: {type: integer, format: int64}
+    Stock:
+      type: object
+      required: [productId, quantity]
+      properties:
+        productId: {type: string}
+        quantity: {type: integer}
+    PlaceOrderRequest:
+      type: object
+      required: [requestId, customerId, items]
+      properties:
+        requestId: {type: string, minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_-]+$"}
+        customerId: {type: string, minLength: 1}
+        items:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items:
+            type: object
+            required: [productId, quantity]
+            properties:
+              productId: {type: string}
+              quantity: {type: integer, minimum: 1, maximum: 100}
+    OrderItem:
+      type: object
+      required: [productId, quantity, unitPrice]
+      properties:
+        productId: {type: string}
+        quantity: {type: integer}
+        unitPrice: {type: integer, format: int64}
+    Order:
+      type: object
+      required: [orderId, requestId, customerId, status, items, totalAmount]
+      properties:
+        orderId: {type: string}
+        requestId: {type: string}
+        customerId: {type: string}
+        status: {type: string, enum: [PLACED, CANCELLED]}
+        items:
+          type: array
+          items: {$ref: "#/components/schemas/OrderItem"}
+        totalAmount: {type: integer, format: int64}
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum:
+            - VALIDATION_ERROR
+            - PRODUCT_NOT_FOUND
+            - ORDER_NOT_FOUND
+            - OUT_OF_STOCK
+            - IDEMPOTENCY_KEY_REUSED
+            - ALREADY_CANCELLED
+            - FAULT_INJECTED
+            - TRANSACTION_CONFLICT
+            - COMMIT_UNKNOWN
+        message: {type: string}

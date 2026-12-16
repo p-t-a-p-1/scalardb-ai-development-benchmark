@@ -1,0 +1,11 @@
+# ScalarDB Cluster のライセンス設定（ローカル専用）。
+# 1. このファイルを config/cluster-license.local.properties にコピーする（.gitignore 済み）。
+# 2. 試用ライセンスの値を次のページから貼り付ける。
+#    https://scalardb.scalar-labs.com/ja-jp/docs/latest/scalar-licensing/trial/
+#    （「ScalarDB Enterprise Standard/Premium」の2行）
+# 注意:
+# - 試用ライセンスは非本番環境での評価目的に限り利用できる。
+# - ライセンス検証のため、ScalarDB Cluster コンテナはインターネットに接続できる必要がある。
+# - キーの値をドキュメント・プロンプト・結果ファイルに書かないこと。
+scalar.db.cluster.node.licensing.license_key=<PASTE_TRIAL_LICENSE_KEY_HERE>
+scalar.db.cluster.node.licensing.license_check_cert_pem=<PASTE_LICENSE_CHECK_CERT_PEM_HERE>

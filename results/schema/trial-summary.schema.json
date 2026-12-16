@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trial summary (results/trials/<trial_id>/summary.json)",
+  "type": "object",
+  "required": ["trial_id", "interface", "agent_version", "product_version", "started_at", "ended_at", "elapsed_seconds", "csv_row"],
+  "properties": {
+    "trial_id": {"type": "string"},
+    "interface": {"enum": ["a", "b", "c"]},
+    "interface_label": {"type": "string"},
+    "order_index": {"type": ["integer", "null"]},
+    "model_requested": {"type": "string"},
+    "effort": {"type": ["string", "null"]},
+    "agent_version": {"type": "string"},
+    "product_version": {"type": "string"},
+    "time_budget_min": {"type": "integer"},
+    "allowed_tools": {"type": "string"},
+    "command": {"type": "array", "items": {"type": "string"}},
+    "started_at": {"type": "string", "format": "date-time"},
+    "ended_at": {"type": "string", "format": "date-time"},
+    "elapsed_seconds": {"type": "number"},
+    "csv_row": {
+      "type": "object",
+      "required": ["trial_id", "interface", "model", "agent_version", "product_version", "elapsed_seconds", "input_tokens", "output_tokens", "first_pass_count", "final_pass_count", "test_count", "repair_count", "error_count", "code_lines", "dependencies", "integrity_pass", "status", "notes"],
+      "properties": {
+        "status": {"enum": ["completed", "timeout", "agent_error", "build_failed", "app_start_failed"]},
+        "input_tokens": {"type": ["integer", "null"]},
+        "output_tokens": {"type": ["integer", "null"]},
+        "first_pass_count": {"type": ["integer", "null"]},
+        "final_pass_count": {"type": ["integer", "null"]},
+        "integrity_pass": {"type": ["boolean", "null"]}
+      }
+    },
+    "transcript": {
+      "type": "object",
+      "properties": {
+        "model": {"type": ["string", "null"]},
+        "usage": {"type": ["object", "null"]},
+        "total_cost_usd": {"type": ["number", "null"]},
+        "num_turns": {"type": ["integer", "null"]},
+        "tool_calls": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "tool_errors": {"type": "integer"},
+        "web_fetch_urls": {"type": "array", "items": {"type": "string"}},
+        "web_searches": {"type": "array", "items": {"type": "string"}},
+        "acceptance_invocations": {"type": "integer"}
+      }
+    },
+    "agent_acceptance_runs": {"type": "array"},
+    "final_acceptance": {"type": "object"},
+    "integrity_verifier": {"type": ["object", "null"]},
+    "loc": {"type": "object"},
+    "dependencies": {"type": "object"}
+  }
+}

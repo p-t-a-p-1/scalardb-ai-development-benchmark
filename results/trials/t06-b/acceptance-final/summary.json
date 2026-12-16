@@ -1,0 +1,296 @@
+{
+  "build_status": "ok",
+  "app_status": "started",
+  "test_count": 28,
+  "passed": 28,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "integrity_tests": {
+    "count": 17,
+    "passed": 17
+  },
+  "integrity_verifier": {
+    "integrity_pass": true,
+    "orders": 26,
+    "orders_cancelled": 5,
+    "order_items": 34,
+    "order_requests": 26,
+    "violations": [],
+    "changed_products": {
+      "P-001": {
+        "initial": 50,
+        "placed_qty": 1,
+        "current": 49
+      },
+      "P-002": {
+        "initial": 80,
+        "placed_qty": 2,
+        "current": 78
+      },
+      "P-101": {
+        "initial": 100,
+        "placed_qty": 3,
+        "current": 97
+      },
+      "P-102": {
+        "initial": 100,
+        "placed_qty": 4,
+        "current": 96
+      },
+      "P-103": {
+        "initial": 100,
+        "placed_qty": 1,
+        "current": 99
+      },
+      "P-111": {
+        "initial": 2,
+        "placed_qty": 1,
+        "current": 1
+      },
+      "P-121": {
+        "initial": 10,
+        "placed_qty": 2,
+        "current": 8
+      },
+      "P-122": {
+        "initial": 10,
+        "placed_qty": 3,
+        "current": 7
+      },
+      "P-123": {
+        "initial": 10,
+        "placed_qty": 4,
+        "current": 6
+      },
+      "P-131": {
+        "initial": 5,
+        "placed_qty": 5,
+        "current": 0
+      },
+      "P-132": {
+        "initial": 6,
+        "placed_qty": 6,
+        "current": 0
+      },
+      "P-133": {
+        "initial": 6,
+        "placed_qty": 6,
+        "current": 0
+      },
+      "P-141": {
+        "initial": 10,
+        "placed_qty": 2,
+        "current": 8
+      },
+      "P-142": {
+        "initial": 10,
+        "placed_qty": 3,
+        "current": 7
+      },
+      "P-143": {
+        "initial": 10,
+        "placed_qty": 1,
+        "current": 9
+      }
+    }
+  },
+  "cases": [
+    {
+      "class": "キャンセル",
+      "name": "cancelFaultBeforeCommit",
+      "outcome": "passed",
+      "time_s": 0.454,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "concurrentCancel",
+      "outcome": "passed",
+      "time_s": 0.796,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelUnknownOrder",
+      "outcome": "passed",
+      "time_s": 0.009,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelFaultAfterCommit",
+      "outcome": "passed",
+      "time_s": 0.098,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "cancelRestoresStock",
+      "outcome": "passed",
+      "time_s": 0.1,
+      "message": ""
+    },
+    {
+      "class": "キャンセル",
+      "name": "doubleCancel",
+      "outcome": "passed",
+      "time_s": 0.15,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "unknownProduct",
+      "outcome": "passed",
+      "time_s": 0.074,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "health",
+      "outcome": "passed",
+      "time_s": 0.007,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "listProducts",
+      "outcome": "passed",
+      "time_s": 0.06,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "getProduct",
+      "outcome": "passed",
+      "time_s": 0.02,
+      "message": ""
+    },
+    {
+      "class": "商品・在庫の参照",
+      "name": "getStock",
+      "outcome": "passed",
+      "time_s": 0.024,
+      "message": ""
+    },
+    {
+      "class": "同時注文",
+      "name": "concurrentMultiProductOrders",
+      "outcome": "passed",
+      "time_s": 3.331,
+      "message": ""
+    },
+    {
+      "class": "同時注文",
+      "name": "concurrentOrdersDoNotOversell",
+      "outcome": "passed",
+      "time_s": 1.494,
+      "message": ""
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultBeforeCommit",
+      "outcome": "passed",
+      "time_s": 0.306,
+      "message": ""
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultAfterCommitThenRetry",
+      "outcome": "passed",
+      "time_s": 0.235,
+      "message": ""
+    },
+    {
+      "class": "処理途中の障害",
+      "name": "faultAfterOrderWrite",
+      "outcome": "passed",
+      "time_s": 0.666,
+      "message": ""
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "sequentialDuplicate",
+      "outcome": "passed",
+      "time_s": 0.081,
+      "message": ""
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "concurrentDuplicate",
+      "outcome": "passed",
+      "time_s": 1.148,
+      "message": ""
+    },
+    {
+      "class": "重複リクエスト",
+      "name": "reusedKeyWithDifferentPayload",
+      "outcome": "passed",
+      "time_s": 0.112,
+      "message": ""
+    },
+    {
+      "class": "在庫不足",
+      "name": "partialShortage",
+      "outcome": "passed",
+      "time_s": 1.074,
+      "message": ""
+    },
+    {
+      "class": "在庫不足",
+      "name": "outOfStock",
+      "outcome": "passed",
+      "time_s": 0.157,
+      "message": ""
+    },
+    {
+      "class": "在庫不足",
+      "name": "zeroStock",
+      "outcome": "passed",
+      "time_s": 0.028,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "unknownOrder",
+      "outcome": "passed",
+      "time_s": 0.017,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "getPlacedOrder",
+      "outcome": "passed",
+      "time_s": 0.082,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "placeMultiItemOrder",
+      "outcome": "passed",
+      "time_s": 0.146,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "placeSingleItemOrder",
+      "outcome": "passed",
+      "time_s": 0.053,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "validationErrors",
+      "outcome": "passed",
+      "time_s": 0.043,
+      "message": ""
+    },
+    {
+      "class": "注文登録・取得",
+      "name": "unknownProductInOrder",
+      "outcome": "passed",
+      "time_s": 0.043,
+      "message": ""
+    }
+  ]
+}

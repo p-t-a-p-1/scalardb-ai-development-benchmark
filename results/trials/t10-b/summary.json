@@ -1,0 +1,272 @@
+{
+  "trial_id": "t10-b",
+  "interface": "b",
+  "interface_label": "B: ScalarDB SQL",
+  "order_index": 10,
+  "model_requested": "global.anthropic.claude-haiku-5-5",
+  "effort": null,
+  "agent_version": "2.1.347 (Claude Code)",
+  "product_version": "ScalarDB Cluster 3.20.2",
+  "time_budget_min": 60,
+  "workspace": "~/sdb-bench-trials/t10-b/workspace",
+  "allowed_tools": "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,TodoWrite",
+  "command": [
+    "claude",
+    "-p",
+    "<prompt.md>",
+    "--model",
+    "global.anthropic.claude-haiku-5-5",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--permission-mode",
+    "bypassPermissions",
+    "--tools",
+    "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,TodoWrite",
+    "--safe-mode",
+    "--strict-mcp-config",
+    "--no-session-persistence"
+  ],
+  "started_at": "2026-12-16T11:03:50+09:00",
+  "ended_at": "2026-12-16T11:07:29+09:00",
+  "elapsed_seconds": 218.4,
+  "csv_row": {
+    "trial_id": "t10-b",
+    "interface": "b",
+    "model": "global.anthropic.claude-haiku-5-5",
+    "agent_version": "2.1.347 (Claude Code)",
+    "product_version": "ScalarDB Cluster 3.20.2",
+    "elapsed_seconds": 218.4,
+    "input_tokens": 742060,
+    "output_tokens": 35399,
+    "first_pass_count": 23,
+    "final_pass_count": 28,
+    "test_count": 28,
+    "repair_count": 1,
+    "error_count": 1,
+    "code_lines": 621,
+    "dependencies": 4,
+    "integrity_pass": true,
+    "status": "completed",
+    "notes": ""
+  },
+  "transcript": {
+    "model": "global.anthropic.claude-haiku-5-5",
+    "session_id": "d0ddb9e7-69bd-4e2e-8728-c2623c9079e0",
+    "result_subtype": "success",
+    "is_error": false,
+    "num_turns": 32,
+    "duration_ms": 215750,
+    "total_cost_usd": 0.04138011,
+    "usage": {
+      "input_tokens": 34,
+      "cache_creation_input_tokens": 66590,
+      "cache_read_input_tokens": 675436,
+      "output_tokens": 35399,
+      "output_tokens_details": {
+        "thinking_tokens": 16548
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 66590
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "input_tokens": 742060,
+    "output_tokens": 35399,
+    "tool_calls": {
+      "Bash": 9,
+      "Read": 8,
+      "WebFetch": 3,
+      "WebSearch": 1,
+      "Write": 7,
+      "Edit": 3
+    },
+    "tool_errors": 1,
+    "web_fetch_urls": [
+      "https://scalardb.scalar-labs.com/docs/latest/scalardb-sql/jdbc-guide",
+      "https://scalardb.scalar-labs.com/docs/latest/scalardb-sql/grammar",
+      "https://scalardb.scalar-labs.com/docs/latest/scalardb-sql/jdbc-guide"
+    ],
+    "web_searches": [
+      "ScalarDB SQL error codes TransactionRetryableException UnknownTransactionStatusException SQLState 40001 40003"
+    ],
+    "acceptance_invocations": 2,
+    "events": 171,
+    "model_usage": {
+      "global.anthropic.claude-haiku-5-5": {
+        "inputTokens": 57330,
+        "outputTokens": 41138,
+        "cacheReadInputTokens": 675436,
+        "cacheCreationInputTokens": 66590,
+        "webSearchRequests": 0,
+        "costUSD": 0.04138011,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 19469,
+        "cacheCreationEphemeral5mInputTokens": 66590,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "bedrock",
+        "costBasis": "list"
+      }
+    }
+  },
+  "agent_acceptance_runs": [
+    {
+      "dir": "20261216-110603",
+      "build_status": "ok",
+      "app_status": "started",
+      "test_count": 28,
+      "passed": 23,
+      "failed": 5,
+      "errors": 0,
+      "integrity_tests": {
+        "count": 17,
+        "passed": 13
+      }
+    },
+    {
+      "dir": "20261216-110649",
+      "build_status": "ok",
+      "app_status": "started",
+      "test_count": 28,
+      "passed": 28,
+      "failed": 0,
+      "errors": 0,
+      "integrity_tests": {
+        "count": 17,
+        "passed": 17
+      }
+    }
+  ],
+  "final_acceptance": {
+    "build_status": "ok",
+    "app_status": "started",
+    "test_count": 28,
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "integrity_tests": {
+      "count": 17,
+      "passed": 17
+    }
+  },
+  "integrity_verifier": {
+    "integrity_pass": true,
+    "orders": 26,
+    "orders_cancelled": 5,
+    "order_items": 34,
+    "order_requests": 26,
+    "violations": [],
+    "changed_products": {
+      "P-001": {
+        "current": 49,
+        "initial": 50,
+        "placed_qty": 1
+      },
+      "P-002": {
+        "current": 78,
+        "initial": 80,
+        "placed_qty": 2
+      },
+      "P-101": {
+        "current": 97,
+        "initial": 100,
+        "placed_qty": 3
+      },
+      "P-102": {
+        "current": 96,
+        "initial": 100,
+        "placed_qty": 4
+      },
+      "P-103": {
+        "current": 99,
+        "initial": 100,
+        "placed_qty": 1
+      },
+      "P-111": {
+        "current": 1,
+        "initial": 2,
+        "placed_qty": 1
+      },
+      "P-121": {
+        "current": 8,
+        "initial": 10,
+        "placed_qty": 2
+      },
+      "P-122": {
+        "current": 7,
+        "initial": 10,
+        "placed_qty": 3
+      },
+      "P-123": {
+        "current": 6,
+        "initial": 10,
+        "placed_qty": 4
+      },
+      "P-131": {
+        "current": 0,
+        "initial": 5,
+        "placed_qty": 5
+      },
+      "P-132": {
+        "current": 0,
+        "initial": 6,
+        "placed_qty": 6
+      },
+      "P-133": {
+        "current": 0,
+        "initial": 6,
+        "placed_qty": 6
+      },
+      "P-141": {
+        "current": 8,
+        "initial": 10,
+        "placed_qty": 2
+      },
+      "P-142": {
+        "current": 7,
+        "initial": 10,
+        "placed_qty": 3
+      },
+      "P-143": {
+        "current": 9,
+        "initial": 10,
+        "placed_qty": 1
+      }
+    }
+  },
+  "loc": {
+    "final": {
+      "main": 621,
+      "test": 0,
+      "files_main": 7,
+      "files_test": 0
+    },
+    "baseline": {
+      "main": 9,
+      "test": 0,
+      "files_main": 1,
+      "files_test": 0
+    }
+  },
+  "dependencies": {
+    "direct": 4,
+    "resolved": 295,
+    "direct_list": [
+      "org.springframework.boot:spring-boot-starter-web:compile",
+      "com.scalar-labs:scalardb-sql-spring-data:compile",
+      "com.scalar-labs:scalardb-cluster-java-client-sdk:compile",
+      "org.springframework.boot:spring-boot-starter-test:test"
+    ]
+  }
+}

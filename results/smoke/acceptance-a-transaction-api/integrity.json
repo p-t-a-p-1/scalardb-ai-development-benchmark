@@ -1,0 +1,9 @@
+{
+  "integrity_pass" : true,
+  "orders" : 0,
+  "orders_cancelled" : 0,
+  "order_items" : 0,
+  "order_requests" : 0,
+  "violations" : [ ],
+  "changed_products" : { }
+}

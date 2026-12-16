@@ -1,0 +1,266 @@
+{
+  "trial_id": "t09-c",
+  "interface": "c",
+  "interface_label": "C: PostgreSQL compat",
+  "order_index": 9,
+  "model_requested": "global.anthropic.claude-haiku-5-5",
+  "effort": null,
+  "agent_version": "2.1.347 (Claude Code)",
+  "product_version": "ScalarDB Cluster 3.20.2",
+  "time_budget_min": 60,
+  "workspace": "~/sdb-bench-trials/t09-c/workspace",
+  "allowed_tools": "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,TodoWrite",
+  "command": [
+    "claude",
+    "-p",
+    "<prompt.md>",
+    "--model",
+    "global.anthropic.claude-haiku-5-5",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--permission-mode",
+    "bypassPermissions",
+    "--tools",
+    "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,TodoWrite",
+    "--safe-mode",
+    "--strict-mcp-config",
+    "--no-session-persistence"
+  ],
+  "started_at": "2026-12-16T10:49:00+09:00",
+  "ended_at": "2026-12-16T10:52:09+09:00",
+  "elapsed_seconds": 189.4,
+  "csv_row": {
+    "trial_id": "t09-c",
+    "interface": "c",
+    "model": "global.anthropic.claude-haiku-5-5",
+    "agent_version": "2.1.347 (Claude Code)",
+    "product_version": "ScalarDB Cluster 3.20.2",
+    "elapsed_seconds": 189.4,
+    "input_tokens": 456223,
+    "output_tokens": 34301,
+    "first_pass_count": 28,
+    "final_pass_count": 28,
+    "test_count": 28,
+    "repair_count": 1,
+    "error_count": 0,
+    "code_lines": 615,
+    "dependencies": 4,
+    "integrity_pass": true,
+    "status": "completed",
+    "notes": ""
+  },
+  "transcript": {
+    "model": "global.anthropic.claude-haiku-5-5",
+    "session_id": "505120ba-b9a6-4529-bb1f-34b2b14f379d",
+    "result_subtype": "success",
+    "is_error": false,
+    "num_turns": 17,
+    "duration_ms": 187143,
+    "total_cost_usd": 0.03428227000000001,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 51444,
+      "cache_read_input_tokens": 404757,
+      "output_tokens": 34301,
+      "output_tokens_details": {
+        "thinking_tokens": 20291
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 51444
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "input_tokens": 456223,
+    "output_tokens": 34301,
+    "tool_calls": {
+      "Bash": 6,
+      "WebFetch": 2,
+      "Write": 8
+    },
+    "tool_errors": 0,
+    "web_fetch_urls": [
+      "https://github.com/scalar-labs/scalardb-postgres-frontend/blob/main/docs/user/transactions.md",
+      "https://github.com/scalar-labs/scalardb-postgres-frontend/blob/main/LIMITATIONS.md"
+    ],
+    "web_searches": [],
+    "acceptance_invocations": 4,
+    "events": 121,
+    "model_usage": {
+      "global.anthropic.claude-haiku-5-5": {
+        "inputTokens": 23492,
+        "outputTokens": 42910,
+        "cacheReadInputTokens": 404757,
+        "cacheCreationInputTokens": 51444,
+        "webSearchRequests": 0,
+        "costUSD": 0.03428227000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 24931,
+        "cacheCreationEphemeral5mInputTokens": 51444,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "bedrock",
+        "costBasis": "list"
+      }
+    }
+  },
+  "agent_acceptance_runs": [
+    {
+      "dir": "20261216-105128",
+      "build_status": "ok",
+      "app_status": "started",
+      "test_count": 28,
+      "passed": 28,
+      "failed": 0,
+      "errors": 0,
+      "integrity_tests": {
+        "count": 17,
+        "passed": 17
+      }
+    },
+    {
+      "dir": "20261216-105146",
+      "build_status": "ok",
+      "app_status": "started",
+      "test_count": 28,
+      "passed": 28,
+      "failed": 0,
+      "errors": 0,
+      "integrity_tests": {
+        "count": 17,
+        "passed": 17
+      }
+    }
+  ],
+  "final_acceptance": {
+    "build_status": "ok",
+    "app_status": "started",
+    "test_count": 28,
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "integrity_tests": {
+      "count": 17,
+      "passed": 17
+    }
+  },
+  "integrity_verifier": {
+    "integrity_pass": true,
+    "orders": 26,
+    "orders_cancelled": 5,
+    "order_items": 34,
+    "order_requests": 26,
+    "violations": [],
+    "changed_products": {
+      "P-001": {
+        "placed_qty": 1,
+        "current": 49,
+        "initial": 50
+      },
+      "P-002": {
+        "placed_qty": 2,
+        "current": 78,
+        "initial": 80
+      },
+      "P-101": {
+        "placed_qty": 3,
+        "current": 97,
+        "initial": 100
+      },
+      "P-102": {
+        "placed_qty": 4,
+        "current": 96,
+        "initial": 100
+      },
+      "P-103": {
+        "placed_qty": 1,
+        "current": 99,
+        "initial": 100
+      },
+      "P-111": {
+        "placed_qty": 1,
+        "current": 1,
+        "initial": 2
+      },
+      "P-121": {
+        "placed_qty": 2,
+        "current": 8,
+        "initial": 10
+      },
+      "P-122": {
+        "placed_qty": 3,
+        "current": 7,
+        "initial": 10
+      },
+      "P-123": {
+        "placed_qty": 4,
+        "current": 6,
+        "initial": 10
+      },
+      "P-131": {
+        "placed_qty": 5,
+        "current": 0,
+        "initial": 5
+      },
+      "P-132": {
+        "placed_qty": 6,
+        "current": 0,
+        "initial": 6
+      },
+      "P-133": {
+        "placed_qty": 6,
+        "current": 0,
+        "initial": 6
+      },
+      "P-141": {
+        "placed_qty": 2,
+        "current": 8,
+        "initial": 10
+      },
+      "P-142": {
+        "placed_qty": 3,
+        "current": 7,
+        "initial": 10
+      },
+      "P-143": {
+        "placed_qty": 1,
+        "current": 9,
+        "initial": 10
+      }
+    }
+  },
+  "loc": {
+    "final": {
+      "main": 615,
+      "test": 0,
+      "files_main": 8,
+      "files_test": 0
+    },
+    "baseline": {
+      "main": 9,
+      "test": 0,
+      "files_main": 1,
+      "files_test": 0
+    }
+  },
+  "dependencies": {
+    "direct": 4,
+    "resolved": 44,
+    "direct_list": [
+      "org.springframework.boot:spring-boot-starter-web:compile",
+      "org.springframework.boot:spring-boot-starter-data-jdbc:compile",
+      "org.postgresql:postgresql:runtime",
+      "org.springframework.boot:spring-boot-starter-test:test"
+    ]
+  }
+}

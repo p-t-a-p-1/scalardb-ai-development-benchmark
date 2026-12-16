@@ -1,0 +1,53 @@
+{
+  "order_db.orders": {
+    "transaction": true,
+    "partition-key": ["order_id"],
+    "columns": {
+      "order_id": "TEXT",
+      "request_id": "TEXT",
+      "customer_id": "TEXT",
+      "status": "TEXT",
+      "total_amount": "BIGINT",
+      "created_at": "BIGINT",
+      "cancelled_at": "BIGINT"
+    }
+  },
+  "order_db.order_items": {
+    "transaction": true,
+    "partition-key": ["order_id"],
+    "clustering-key": ["product_id ASC"],
+    "columns": {
+      "order_id": "TEXT",
+      "product_id": "TEXT",
+      "quantity": "INT",
+      "unit_price": "BIGINT"
+    }
+  },
+  "order_db.order_requests": {
+    "transaction": true,
+    "partition-key": ["request_id"],
+    "columns": {
+      "request_id": "TEXT",
+      "order_id": "TEXT",
+      "request_fingerprint": "TEXT",
+      "created_at": "BIGINT"
+    }
+  },
+  "inventory_db.products": {
+    "transaction": true,
+    "partition-key": ["product_id"],
+    "columns": {
+      "product_id": "TEXT",
+      "name": "TEXT",
+      "price": "BIGINT"
+    }
+  },
+  "inventory_db.stocks": {
+    "transaction": true,
+    "partition-key": ["product_id"],
+    "columns": {
+      "product_id": "TEXT",
+      "quantity": "INT"
+    }
+  }
+}
