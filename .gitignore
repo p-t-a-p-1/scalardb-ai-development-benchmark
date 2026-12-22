@@ -21,3 +21,6 @@ results/artifacts/
 .idea/
 .vscode/
 *.iml
+
+# 実装例で受け入れテストを動かしたときの記録
+examples/*/.bench/

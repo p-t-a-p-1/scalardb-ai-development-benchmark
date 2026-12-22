@@ -270,6 +270,7 @@ python3 scripts/analyze_transcripts.py                    # results/analysis/tra
 | `datasets/seed.json` | 架空の初期データ |
 | `evaluation/` | 受け入れテスト（JUnit）と評価ツール（初期データ投入、整合性検証） |
 | `implementations/{a,b,c}-*/` | AI に渡す空の雛形（ビルド定義、依存、接続設定） |
+| `examples/{a,b,c}-*/` | AI が書いた実装の例（方式ごとに 1 試行、[`examples/README.md`](examples/README.md)） |
 | `prompts/` | AI に渡すプロンプト（共通要件と方式別） |
 | `config/` | Cluster ノードの設定、クライアントの設定、ライセンスの雛形 |
 | `compat/` | ツール・ライブラリの互換性を確かめたスクリプト |
